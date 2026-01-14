@@ -1,0 +1,240 @@
+0.<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>تسجيل الدخول - نظام المعلومات الجغرافية</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="assets/styles/style.css" />
+  <link rel="stylesheet" href="assets/styles/liquid.css" />
+  <link href="https://fonts.googleapis.com/css?family=Gruppo|Orbitron&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Login Screen -->
+  <div class="loading-screen login-screen">
+    <div class="login-split-container">
+      <!-- Left Side - Login Form -->
+      <div class="login-left-panel">
+        <liquid-glass-effect>
+          <div class="login-box">
+            <div class="login-header">
+              <img class="login-logo" src="assets/images/logo-2030.svg" alt="Logo">
+              <h2 class="login-title">تسجيل الدخول</h2>
+              <p class="login-subtitle">أدخل بياناتك للوصول إلى النظام</p>
+            </div>
+            
+            <form id="loginForm" class="login-form" novalidate>
+              <div class="form-group">
+                <label for="username" class="form-label">
+                  <i class="fas fa-user"></i>
+                  <span>اسم المستخدم</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="username" 
+                  class="form-input" 
+                  placeholder="أدخل اسم المستخدم"
+                  autocomplete="username"
+                >
+              </div>
+              
+              <div class="form-group">
+                <label for="password" class="form-label">
+                  <i class="fas fa-lock"></i>
+                  <span>كلمة المرور</span>
+                </label>
+                <div class="password-input-wrapper">
+                  <input 
+                    type="password" 
+                    id="password" 
+                    class="form-input" 
+                    placeholder="أدخل كلمة المرور"
+                    autocomplete="current-password"
+                  >
+                  <button type="button" class="toggle-password" id="togglePassword" title="إظهار/إخفاء كلمة المرور">
+                    <i class="fas fa-eye-slash"></i>
+                  </button>
+                </div>
+              </div>
+              
+              <div id="loginWarning" class="login-warning" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>يرجى ملء جميع الحقول المطلوبة</span>
+              </div>
+              
+              <div id="loginError" class="login-error" style="display: none;">
+                <i class="fas fa-exclamation-circle"></i>
+                <span>اسم المستخدم أو كلمة المرور غير صحيحة</span>
+              </div>
+              
+              <button type="submit" class="login-btn" id="loginBtn">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>دخول</span>
+              </button>
+            </form>
+          </div>
+        </liquid-glass-effect>
+      </div>
+      
+      <!-- Right Side - Info Panel -->
+      <div class="login-right-panel">
+        <div class="login-right-content">
+          <div class="login-brand">
+            <img class="brand-logo" src="assets/images/GT Logo Dark.png" alt="Logo">
+            <h1 class="brand-title">نظام المعلومات الجغرافية</h1>
+            <p class="brand-subtitle">منصة متكاملة لإدارة وتحليل البيانات المكانية</p>
+          </div>
+          
+          <div class="login-features">
+            <div class="feature-item">
+              <i class="fas fa-map-marked-alt"></i>
+              <div class="feature-text">
+                <h3>خرائط تفاعلية</h3>
+                <p>استكشف البيانات الجغرافية بطريقة تفاعلية وسهلة</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-chart-line"></i>
+              <div class="feature-text">
+                <h3>تحليلات متقدمة</h3>
+                <p>أدوات تحليل قوية للبيانات المكانية</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-layer-group"></i>
+              <div class="feature-text">
+                <h3>إدارة الطبقات</h3>
+                <p>تنظيم وإدارة الطبقات الجغرافية بكفاءة</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="system-links">
+            <h3 class="links-title">الأنظمة المتاحة</h3>
+            <div class="links-grid">
+              <a href="#" class="system-link" onclick="return false;">
+                <i class="fas fa-database"></i>
+                <span>نظام البيانات</span>
+              </a>
+              <a href="#" class="system-link" onclick="return false;">
+                <i class="fas fa-file-alt"></i>
+                <span>نظام التقارير</span>
+              </a>
+              <a href="#" class="system-link" onclick="return false;">
+                <i class="fas fa-cog"></i>
+                <span>نظام الإعدادات</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Glass Liquid Distortion effect -->
+  <svg style="display: none">
+    <filter id="glass-distortion" x="0%" y="0%" width="100%" height="100%" filterUnits="objectBoundingBox">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01 0.01" numOctaves="1" seed="5" result="turbulence" />
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
+  <!-- Custom Element for Liquid Glass Effect -->
+  <script>
+    class LiquidGlassEffect extends HTMLElement {
+      connectedCallback() {
+        const content = this.innerHTML;
+        this.innerHTML = `
+          <div class="liquidGlass-wrapper">
+            <div class="liquidGlass-effect"></div>
+            <div class="liquidGlass-tint"></div>
+            <div class="liquidGlass-shine"></div>
+            <div class="liquidGlass-content">${content}</div>
+          </div>
+        `;
+      }
+    }
+    customElements.define('liquid-glass-effect', LiquidGlassEffect);
+  </script>
+
+  <!-- Login Script -->
+  <script>
+    // Check if already logged in
+    if (sessionStorage.getItem('isLoggedIn') === 'true') {
+      window.location.href = 'app.html';
+    }
+
+    // Handle show/hide password toggle
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+    
+    if (togglePassword && passwordInput) {
+      togglePassword.addEventListener('click', () => {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        
+        const icon = togglePassword.querySelector('i');
+        if (type === 'password') {
+          icon.classList.remove('fa-eye');
+          icon.classList.add('fa-eye-slash');
+        } else {
+          icon.classList.remove('fa-eye-slash');
+          icon.classList.add('fa-eye');
+        }
+      });
+    }
+
+    // Handle login form submission
+    const loginForm = document.getElementById('loginForm');
+    const loginError = document.getElementById('loginError');
+    const loginWarning = document.getElementById('loginWarning');
+    const loginBtn = document.getElementById('loginBtn');
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      
+      // Hide previous alerts
+      loginError.style.display = 'none';
+      loginWarning.style.display = 'none';
+      
+      // Validation
+      if (!username || !password) {
+        if (!username && !password) {
+          loginWarning.innerHTML = '<i class="fas fa-exclamation-triangle"></i><span>يرجى إدخال اسم المستخدم وكلمة المرور</span>';
+        } else if (!username) {
+          loginWarning.innerHTML = '<i class="fas fa-exclamation-triangle"></i><span>يرجى إدخال اسم المستخدم</span>';
+        } else {
+          loginWarning.innerHTML = '<i class="fas fa-exclamation-triangle"></i><span>يرجى إدخال كلمة المرور</span>';
+        }
+        loginWarning.style.display = 'flex';
+        return;
+      }
+      
+      // Check credentials
+      if (username === '123456' && password === '123456') {
+        // Successful login
+        loginBtn.disabled = true;
+        loginBtn.innerHTML = '<div class="spinner"></div><span>جاري التحميل...</span>';
+        
+        // Set session
+        sessionStorage.setItem('isLoggedIn', 'true');
+        sessionStorage.setItem('username', username);
+        sessionStorage.setItem('loginTime', new Date().toISOString());
+        
+        // Redirect to map
+        setTimeout(() => {
+          window.location.href = 'app.html';
+        }, 500);
+      } else {
+        // Failed login
+        loginError.innerHTML = '<i class="fas fa-exclamation-circle"></i><span>اسم المستخدم أو كلمة المرور غير صحيحة</span>';
+        loginError.style.display = 'flex';
+      }
+    });
+  </script>
+</body>
+</html>

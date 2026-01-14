@@ -1,0 +1,84 @@
+/* LIQUID GLASS STYLES */
+
+:root {
+    --shadow-liquid: 0 6px 6px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.liquidGlass-wrapper {
+    position: relative;
+    display: flex;
+    font-weight: 600;
+    overflow: hidden;
+    box-shadow: var(--shadow-liquid);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 2.2);
+    border-radius: 1rem;
+}
+
+.liquidGlass-effect {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    backdrop-filter: blur(4px);
+    filter: url(#glass-distortion); /* SVG filter for distortion effect, embedded in HTML */
+    overflow: hidden;
+    pointer-events: none; /* Don't block clicks */
+}
+
+.liquidGlass-tint {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: rgba(36, 36, 36, 0.2);
+    pointer-events: none; /* Don't block clicks */
+}
+
+.liquidGlass-shine {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    box-shadow: inset 1px 1px 1px 0 rgba(255, 255, 255, 0.5),
+        inset 0 0 1px 1px rgba(255, 255, 255, 0.5);
+    pointer-events: none; /* Don't block clicks */
+}
+
+.liquidGlass-content {
+    z-index: 3;
+    width: 100%;
+    pointer-events: auto; /* Allow clicks on content */
+}
+
+/* Remove dark tint from drawing panel glass effect */
+.side-panel.drawing-panel .liquidGlass-tint {
+    background: transparent !important;
+}
+
+/* Remove dark tint from analysis panel glass effect */
+.side-panel.analysis-panel .liquidGlass-tint {
+    background: transparent !important;
+}
+
+/* Remove dark tint from classification panel glass effect */
+.side-panel.classification-panel .liquidGlass-tint {
+    background: transparent !important;
+}
+
+/* Remove dark tint from attribute table glass effect */
+.attribute-table-widget .liquidGlass-tint {
+    background: transparent !important;
+}
+
+/* Remove dark tint from reports panel glass effect */
+.side-panel.reports-panel .liquidGlass-tint {
+    background: transparent !important;
+}
+
+/* Remove dark tint from search results panel glass effect - v2024.12.30.001 */
+.search-results-panel .liquidGlass-tint {
+    background: transparent !important;
+}
+
+/* Remove dark tint from intersection analyzer panel glass effect */
+.intersection-analyzer-panel .liquidGlass-tint {
+    background: transparent !important;
+}

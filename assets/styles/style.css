@@ -1248,8 +1248,8 @@ input::-moz-validation-bubble-message {
   padding-top: 80px; /* Add space to avoid top toolbar */
   z-index: 50; /* Lower z-index so region buttons are clickable */
   pointer-events: none; /* Allow clicks to pass through transparent areas */
-  width: 400px; /* Same width as layers panel */
-  max-width: 400px;
+  width: 473px; /* Same width as layers panel */
+  max-width: 546px;
 }
 
 /* Apply same styling to classification panel */
@@ -1400,7 +1400,7 @@ input::-moz-validation-bubble-message {
 .side-panel.analysis-panel .side-panel-content {
   flex: 1; /* Allow to grow */
   width: 100%; /* Full width of panel */
-  max-width: 400px; /* Match panel width */
+  max-width: 546px; /* Match panel width */
   padding-right: var(--spacing-lg);
   padding-left: var(--spacing-lg);
   margin-left: 0;
@@ -2145,6 +2145,7 @@ input::-moz-validation-bubble-message {
 }
 
 .basemap-item span {
+  font-family: 'Avenir Next';
   display: block;
   padding: var(--spacing-sm);
   text-align: center;
@@ -2192,16 +2193,18 @@ input::-moz-validation-bubble-message {
 }
 
 .draw-tool-btn i {
-  font-size: 24px;
+  font-size: 28px;
 }
 
 .draw-tool-btn span {
-  font-size: 12px;
-  font-weight: 500;
+  font-family: 'Avenir Next';
+  font-size: 15px;
+  font-weight: 600;
 }
 
 /* Drawing Settings */
 .drawing-settings {
+  font-family: 'Avenir Next';
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-md);
@@ -2337,6 +2340,7 @@ input::-moz-validation-bubble-message {
 }
 
 .analysis-card h4 {
+  font-family: 'Avenir Next';
   font-size: 20px;
   font-weight: 600;
   margin-bottom: var(--spacing-xs);
@@ -2344,7 +2348,8 @@ input::-moz-validation-bubble-message {
 }
 
 .analysis-card p {
-  font-size: 12px;
+  font-family: 'Avenir Next';
+  font-size: 13px;
   opacity: 0.9;
   color: #fff;
 }

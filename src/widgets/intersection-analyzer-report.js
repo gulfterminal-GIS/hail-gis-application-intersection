@@ -108,7 +108,7 @@ export async function generateInteractiveReportHTML(intersectionAnalyzer, groupe
   for (const layerId of Object.keys(groupedResults)) {
     const group = groupedResults[layerId];
     const cardId = `layer-card-${layerId.replace(/[^a-zA-Z0-9]/g, '-')}`;
-    reportContent += `<div class="layer-card">
+    reportContent += `<liquid-glass-effect><div class="layer-card">
 <div class="layer-header" onclick="toggleLayerCard('${cardId}')" style="cursor:pointer">
 <div class="layer-title">
 <i class="fas fa-chevron-left collapse-icon" id="${cardId}-icon" style="transition:transform 0.3s;margin-left:8px"></i>
@@ -159,7 +159,7 @@ export async function generateInteractiveReportHTML(intersectionAnalyzer, groupe
       featureIndex++;
     }
 
-    reportContent += `</tbody></table></div></div>`;
+    reportContent += `</tbody></table></div></div></liquid-glass-effect>`;
   }
 
   return `<!DOCTYPE html>
@@ -171,65 +171,139 @@ export async function generateInteractiveReportHTML(intersectionAnalyzer, groupe
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 <link rel="stylesheet" href="https://js.arcgis.com/4.28/esri/themes/light/main.css">
 <style>
+/* Liquid Glass Styles */
+:root {
+  --shadow-liquid: 0 6px 6px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 0, 0, 0.1);
+}
+.liquidGlass-wrapper {
+  position: relative;
+  display: flex;
+  font-weight: 600;
+  overflow: hidden;
+  box-shadow: var(--shadow-liquid);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 2.2);
+  border-radius: 1rem;
+}
+.liquidGlass-effect {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  backdrop-filter: blur(4px);
+  filter: url(#glass-distortion);
+  overflow: hidden;
+  pointer-events: none;
+}
+.liquidGlass-tint {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: transparent;
+  pointer-events: none;
+}
+.liquidGlass-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  box-shadow: inset 1px 1px 1px 0 rgba(255, 255, 255, 0.5), inset 0 0 1px 1px rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
+.liquidGlass-content {
+  z-index: 3;
+  width: 100%;
+  pointer-events: auto;
+}
+</style>
+<style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Cairo','Arial',sans-serif;direction:rtl;overflow:hidden;height:100vh;width:100vw}
+body{font-family:'Cairo','Arial',sans-serif;direction:rtl;overflow:hidden;height:100vh;width:100vw;background:transparent}
 #mapView{position:fixed;top:0;right:0;width:100%;height:100%;z-index:1}
-.report-panel{position:fixed;top:0;left:0;width:35%;height:100vh;background:#fff;box-shadow:5px 0 30px rgba(0,0,0,0.3);overflow-y:auto;z-index:2;animation:slideInLeft 0.6s cubic-bezier(0.34,1.56,0.64,1)}
+.report-panel{position:fixed;top:0;left:0;width:35%;height:100vh;background:transparent;overflow-y:auto;z-index:2;animation:slideInLeft 0.6s cubic-bezier(0.34,1.56,0.64,1);padding:15px}
+.report-panel > liquid-glass-effect{display:block;height:100%}
+.report-panel > liquid-glass-effect > .liquidGlass-wrapper{border-radius:20px;border:1px solid rgba(255,255,255,0.25);backdrop-filter:blur(20px);height:100%;overflow-y:auto}
 @keyframes slideInLeft{from{opacity:0;transform:translateX(-100%)}to{opacity:1;transform:translateX(0)}}
-.container{background:#fff}
-.header{background:linear-gradient(135deg,#1976d2 0%,#1565c0 100%);color:#fff;padding:20px 25px;text-align:center;position:relative;overflow:hidden}
-.header::before{content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,0.1) 0%,transparent 70%);animation:pulse 3s ease-in-out infinite}
+.container{background:transparent;display:flex;flex-direction:column;gap:15px;padding:15px}
+.header liquid-glass-effect{display:block}
+.header .liquidGlass-wrapper{border-radius:20px;border:1px solid rgba(255,255,255,0.25);backdrop-filter:blur(20px)}
+.header{background:rgb(61 65 69 / 95%);color:#fff;padding:25px;text-align:center;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,0.08) 0%,transparent 70%);animation:pulse 3s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
 .report-layer-item:hover{background:rgba(255,255,255,0.1)!important;border-color:rgba(255,255,255,0.2)!important;transform:translateX(-4px)}
 .header-content{position:relative;z-index:1}
-.header h1{font-size:24px;font-weight:700;margin-bottom:0px;text-shadow:2px 2px 4px rgba(0,0,0,0.2)}
-.header .subtitle{font-size:13px;opacity:0.9;margin-bottom:6px}
-.header .date{display:inline-block;background:rgba(255,255,255,0.2);padding:6px 15px;border-radius:20px;font-size:12px;backdrop-filter:blur(10px)}
-.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;padding:15px 15px;background:#f8f9fa}
-.stat-card{background:#fff;padding:10px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1);text-align:center;transition:transform 0.3s,box-shadow 0.3s;border-top:3px solid}
-.stat-card:nth-child(1){border-top-color:#1976d2}
-.stat-card:nth-child(2){border-top-color:#4caf50}
-.stat-card:nth-child(3){border-top-color:#ff9800}
-.stat-card:nth-child(4){border-top-color:#e91e63}
-.stat-card:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,0,0,0.15)}
-.stat-icon{font-size:28px;margin-bottom:10px}
-.stat-card:nth-child(1) .stat-icon{color:#1976d2}
-.stat-card:nth-child(2) .stat-icon{color:#4caf50}
-.stat-card:nth-child(3) .stat-icon{color:#ff9800}
-.stat-card:nth-child(4) .stat-icon{color:#e91e63}
-.stat-value{font-size:28px;font-weight:700;margin-top: -19px;margin-bottom:0px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.stat-label{color:#666;font-size:11px;font-weight:600}
-.content{padding:9px 20px}
-.section-title{font-size:18px;font-weight:700;color:#1976d2;margin-bottom:20px;padding-bottom:8px;border-bottom:2px solid #1976d2;display:flex;align-items:center;gap:8px}
-.layer-card{background:#fff;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1);margin-bottom:15px;overflow:hidden;transition:transform 0.3s}
-.layer-card:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,0,0,0.15)}
-.layer-header{background:linear-gradient(135deg,#1976d2 0%,#1565c0 100%);color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;transition:background 0.3s}
-.layer-header:hover{background:linear-gradient(135deg,#1565c0 0%,#0d47a1 100%)}
-.layer-title{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
-.collapse-icon{font-size:14px}
-.layer-badge{background:rgba(255,255,255,0.3);padding:4px 12px;border-radius:15px;font-size:12px;font-weight:600;backdrop-filter:blur(10px)}
-.table-container{overflow-x:auto}
+.header h1{font-size:24px;font-weight:700;margin-bottom:8px;text-shadow:0 2px 8px rgba(0,0,0,0.5);color:#fff}
+.header .subtitle{font-size:13px;opacity:0.9;margin-bottom:10px;color:rgba(255,255,255,0.9)}
+.header .date{display:inline-block;background:rgba(255,255,255,0.15);padding:8px 18px;border-radius:20px;font-size:12px;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);color:#fff}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;background:transparent}
+.stats-grid liquid-glass-effect{display:block}
+.stats-grid .liquidGlass-wrapper{border-radius:16px;border:1px solid rgba(255,255,255,0.25);backdrop-filter:blur(20px)}
+.stat-card{padding:15px;text-align:center;transition:all 0.3s ease;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent)}
+.stat-card:nth-child(1)::before{background:linear-gradient(90deg,transparent,#1976d2,transparent)}
+.stat-card:nth-child(2)::before{background:linear-gradient(90deg,transparent,#4caf50,transparent)}
+.stat-card:nth-child(3)::before{background:linear-gradient(90deg,transparent,#ff9800,transparent)}
+.stat-card:nth-child(4)::before{background:linear-gradient(90deg,transparent,#e91e63,transparent)}
+.stats-grid liquid-glass-effect:hover .liquidGlass-wrapper{transform:translateY(-5px)}
+.stat-icon{font-size:32px;margin-bottom:12px;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3))}
+.stat-card:nth-child(1) .stat-icon{color:rgb(61 65 69 / 95%)}
+.stat-card:nth-child(2) .stat-icon{color:#66bb6a}
+.stat-card:nth-child(3) .stat-icon{color:#ffa726}
+.stat-card:nth-child(4) .stat-icon{color:#ec407a}
+.stat-value{font-size:32px;font-weight:700;margin-top:-10px;margin-bottom:5px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,0.5)}
+.stat-label{color:rgba(255,255,255,0.8);font-size:12px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,0.3)}
+.content{padding:0}
+.content > liquid-glass-effect{display:block;margin-bottom:15px}
+.content > liquid-glass-effect .liquidGlass-wrapper{border-radius:12px;border:1px solid rgba(255,255,255,0.25);backdrop-filter:blur(20px)}
+.section-title{font-size:18px;font-weight:700;color:#fff;padding:15px;display:flex;align-items:center;gap:10px}
+.section-title i{color:rgb(61 65 69 / 95%);filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3))}
+.content liquid-glass-effect{display:block;margin-bottom:15px}
+.content liquid-glass-effect .liquidGlass-wrapper{border-radius:16px;border:1px solid rgba(255,255,255,0.25);backdrop-filter:blur(20px)}
+.layer-card{overflow:hidden;transition:all 0.3s ease}
+.content liquid-glass-effect:hover .liquidGlass-wrapper{transform:translateY(-3px)}
+.layer-header{background:rgba(25,118,210,0.1);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.1);color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;transition:all 0.3s ease}
+.layer-header:hover{background:rgba(25,118,210,0.2)}
+.layer-title{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,0.3)}
+.collapse-icon{font-size:14px;transition:transform 0.3s ease}
+.collapse-icon i {color: rgb(61 65 69 / 95%)}
+.layer-badge{background:rgb(61 65 69 / 95%);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);color:#fff}
+.table-container{overflow-x:auto;background:transparent}
 .table-container.collapsed{max-height:0!important}
 table{width:100%;border-collapse:collapse}
-thead{background:linear-gradient(135deg,#f5f5f5 0%,#e0e0e0 100%)}
-th{padding:12px 10px;text-align:right;font-weight:700;color:#333;font-size:12px;text-transform:uppercase;letter-spacing:0.5px}
-td{padding:12px 15px;border-bottom:1px solid #f0f0f0;color:#555;font-size:13px}
-tbody tr{transition:background 0.2s}
-tbody tr:hover{background:#f8f9fa}
-.row-number{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
-.feature-name{font-weight:600;color:#1976d2}
-.area-badge{display:inline-block;background:linear-gradient(135deg,#4caf50 0%,#45a049 100%);color:#fff;padding:5px 12px;border-radius:15px;font-weight:600;font-size:11px}
-.zoom-btn{background:linear-gradient(135deg,#1976d2 0%,#1565c0 100%);color:#fff;border:1px solid rgba(255,255,255,0.4);border-radius:10px;padding:6px 12px;cursor:pointer;font-size:12px;font-weight:600;transition:all 0.3s ease;font-family:'Cairo','Arial',sans-serif}
-.zoom-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(25,118,210,0.4)}
+thead{background:rgba(255,255,255,0.02);backdrop-filter:blur(10px)}
+th{padding:14px 12px;text-align:right;font-weight:700;color:rgba(255,255,255,0.9);font-size:12px;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid rgba(255,255,255,0.1)}
+td{padding:14px 7px;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,255,255,0.85);font-size:13px}
+tbody tr{transition:all 0.2s ease}
+tbody tr:hover{background:rgba(255,255,255,0.08)}
+.row-number{background:linear-gradient(135deg,rgb(61 65 69 / 95%) 0%,rgb(61 65 69 / 95%) 100%);color:#fff;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,0.3)}
+.feature-name{text-shadow: 0 1px 2px #000, 0 0 6px #000;font-weight:600;color:#fffffff2;}
+.feature-name i{color:rgb(61 65 69 / 95%);margin-left:5px}
+.area-badge{display:inline-block;background:linear-gradient(135deg,rgb(61 65 69 / 95%) 0%,rgb(61 65 69 / 95%) 100%);color:#fff;padding:6px 14px;border-radius:20px;font-weight:600;font-size:11px;box-shadow:0 2px 8px rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.2)}
+.zoom-btn{background:linear-gradient(135deg,rgb(61 65 69 / 95%) 0%, rgb(61 65 69 / 95%) 100%);color:#fff;border:1px solid rgba(255,255,255,0.3);border-radius:12px;padding:8px 14px;cursor:pointer;font-size:12px;font-weight:600;transition:all 0.3s ease;font-family:'Cairo','Arial',sans-serif;box-shadow:0 2px 8px rgba(0,0,0,0.3)}
+.zoom-btn:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(25,118,210,0.5);background:linear-gradient(135deg,#1565c0 0%,#0d47a1 100%)}
 .zoom-btn i{margin-left:5px}
-.footer{background:linear-gradient(135deg,#2c3e50 0%,#34495e 100%);color:#fff;padding:20px;text-align:center}
-.footer p{margin:8px 0;opacity:0.9;font-size:12px}
-.footer-logo{font-size:18px;font-weight:700;margin-bottom:8px}
-.legend{position:fixed;bottom:20px;right:20px;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);padding:15px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.2);z-index:3;font-size:13px}
-.legend-title{font-weight:700;margin-bottom:10px;color:#1976d2;display:flex;align-items:center;gap:8px}
-.legend-item{display:flex;align-items:center;gap:10px;margin:8px 0}
-.legend-color{width:20px;height:20px;border-radius:4px;border:2px solid rgba(0,0,0,0.2)}
+.footer{background:rgba(44,62,80,0.3);backdrop-filter:blur(15px);border-top:1px solid rgba(255,255,255,0.1);color:#fff;padding:20px;text-align:center;margin-top:20px}
+.footer p{margin:8px 0;opacity:0.9;font-size:12px;color:rgba(255,255,255,0.8)}
+.footer-logo{font-size:18px;font-weight:700;margin-bottom:8px;color:#fff}
+.legend{position:fixed;bottom:20px;right:20px;z-index:3;font-size:13px}
+.legend liquid-glass-effect{display:block}
+.legend .liquidGlass-wrapper{border-radius:16px;border:1px solid rgba(255,255,255,0.25);backdrop-filter:blur(20px)}
+.legend-content{padding:18px}
+.legend-title{font-weight:700;margin-bottom:12px;color:#fff;display:flex;align-items:center;gap:8px;text-shadow:0 2px 4px rgba(0,0,0,0.3)}
+.legend-title i{color:rgb(61 65 69 / 95%)}
+.legend-item{display:flex;align-items:center;gap:12px;margin:10px 0;color:rgba(255,255,255,0.9)}
+.legend-color{width:24px;height:24px;border-radius:6px;border:2px solid rgba(255,255,255,0.3);box-shadow:0 2px 8px rgba(0,0,0,0.3)}
+.layer-list-panel{position:fixed;top:20px;right:20px;z-index:3;font-size:13px;max-width:280px}
+.layer-list-panel liquid-glass-effect{display:block}
+.layer-list-panel .liquidGlass-wrapper{border-radius:16px;border:1px solid rgba(255,255,255,0.25);backdrop-filter:blur(20px)}
+.layer-list-content{padding:18px}
+.layer-list-title{font-weight:700;margin-bottom:15px;color:#fff;display:flex;align-items:center;gap:10px;text-shadow:0 2px 4px rgba(0,0,0,0.3);font-size:16px}
+.layer-list-title i{color:rgb(61 65 69 / 95%)}
+.layer-toggle-item{display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:8px;background:rgba(255,255,255,0.05);border-radius:10px;border:1px solid rgba(255,255,255,0.1);transition:all 0.2s ease}
+.layer-toggle-item:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);transform:translateX(-3px)}
+.layer-toggle-item:last-child{margin-bottom:0}
+.layer-toggle-item input[type="checkbox"]{width:18px;height:18px;cursor:pointer;accent-color:rgb(61 65 69 / 95%);flex-shrink:0}
+.layer-toggle-item label{flex:1;cursor:pointer;color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;text-shadow:0 1px 3px rgba(0,0,0,0.3)}
+.layer-toggle-item label i{filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3))}
 #reportLayerList .esri-layer-list{background:transparent;color:rgba(255,255,255,0.95)}
 #reportLayerList .esri-layer-list__item{background:transparent;border-bottom:1px solid rgba(255,255,255,0.1);padding:8px 0}
 #reportLayerList .esri-layer-list__item:hover{background:rgba(255,255,255,0.08)}
@@ -242,12 +316,34 @@ tbody tr:hover{background:#f8f9fa}
 #reportLayerList .esri-layer-list__item-actions-menu-item:hover{background:rgba(255,255,255,0.1)}
 @media (max-width:1200px){.report-panel{width:45%}}
 @media (max-width:768px){.report-panel{width:100%}}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent;border-radius:10px}
+::-webkit-scrollbar-thumb{background:rgb(61 65 69 / 95%);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:rgb(81 85 89 / 95%)}
+.report-panel > liquid-glass-effect > .liquidGlass-wrapper::-webkit-scrollbar{width:6px}
+.report-panel > liquid-glass-effect > .liquidGlass-wrapper::-webkit-scrollbar-track{background:transparent;margin:10px}
+.report-panel > liquid-glass-effect > .liquidGlass-wrapper::-webkit-scrollbar-thumb{background:rgb(61 65 69 / 95%);border-radius:10px}
+.report-panel > liquid-glass-effect > .liquidGlass-wrapper::-webkit-scrollbar-thumb:hover{background:rgb(81 85 89 / 95%)}
+.esri-ui-corner .esri-component,.esri-zoom,.esri-ui-top-left,.esri-attribution{display:none!important}
+.esri-view .esri-attribution{display:none!important}
 </style>
 </head>
 <body>
+<!-- SVG Filter for Glass Distortion -->
+<svg style="position: absolute; width: 0; height: 0;">
+  <defs>
+    <filter id="glass-distortion">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+</svg>
+
 <div id="mapView"></div>
 <div class="report-panel">
+<liquid-glass-effect>
 <div class="container">
+<liquid-glass-effect>
 <div class="header">
 <div class="header-content">
 <h1><i class="fas fa-chart-line"></i> تقرير تحليل التقاطعات المكانية</h1>
@@ -255,35 +351,49 @@ tbody tr:hover{background:#f8f9fa}
 <div class="date"><i class="far fa-calendar-alt"></i> ${dateStr} | <i class="far fa-clock"></i> ${timeStr}</div>
 </div>
 </div>
+</liquid-glass-effect>
 <div class="stats-grid">
+<liquid-glass-effect>
 <div class="stat-card">
 <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
 <div class="stat-value">${intersectionAnalyzer.intersectionResults.length}</div>
 <div class="stat-label">إجمالي التقاطعات</div>
 </div>
+</liquid-glass-effect>
+<liquid-glass-effect>
 <div class="stat-card">
 <div class="stat-icon"><i class="fas fa-map"></i></div>
 <div class="stat-value">${Object.keys(groupedResults).length}</div>
 <div class="stat-label">عدد الطبقات</div>
 </div>
+</liquid-glass-effect>
+<liquid-glass-effect>
 <div class="stat-card">
 <div class="stat-icon"><i class="fas fa-vector-square"></i></div>
 <div class="stat-value">${totalAreaKm}</div>
 <div class="stat-label">المساحة الكلية (كم²)</div>
 </div>
+</liquid-glass-effect>
+<liquid-glass-effect>
 <div class="stat-card">
 <div class="stat-icon"><i class="fas fa-route"></i></div>
 <div class="stat-value">${totalLengthKm}</div>
 <div class="stat-label">الطول الكلي (كم)</div>
 </div>
+</liquid-glass-effect>
 </div>
 <div class="content">
+<liquid-glass-effect>
 <h2 class="section-title"><i class="fas fa-list-ul"></i> التفاصيل الكاملة</h2>
+</liquid-glass-effect>
 ${reportContent}
 </div>
 </div>
+</liquid-glass-effect>
 </div>
 <div class="legend">
+<liquid-glass-effect>
+<div class="legend-content">
 <div class="legend-title"><i class="fas fa-map-marked-alt"></i> دليل الخريطة</div>
 <div class="legend-item">
 <div class="legend-color" style="background:rgba(255,193,7,0.6);border-color:#FFC107"></div>
@@ -302,7 +412,48 @@ ${reportContent}
 <span>مناطق التقاطع</span>
 </div>
 </div>
+</liquid-glass-effect>
+</div>
+<div class="layer-list-panel">
+<liquid-glass-effect>
+<div class="layer-list-content">
+<div class="layer-list-title"><i class="fas fa-layer-group"></i> الطبقات</div>
+<div class="layer-toggle-item">
+<input type="checkbox" id="toggle-uploaded" checked>
+<label for="toggle-uploaded"><i class="fas fa-file-upload" style="color:#FFC107"></i> الطبقة المرفوعة</label>
+</div>
+<div class="layer-toggle-item">
+<input type="checkbox" id="toggle-buffer" checked>
+<label for="toggle-buffer"><i class="fas fa-circle-notch" style="color:#00FFFF"></i> منطقة البحث</label>
+</div>
+<div class="layer-toggle-item">
+<input type="checkbox" id="toggle-intersected" checked>
+<label for="toggle-intersected"><i class="fas fa-map" style="color:#42a5f5"></i> المعالم المتقاطعة</label>
+</div>
+<div class="layer-toggle-item">
+<input type="checkbox" id="toggle-highlights" checked>
+<label for="toggle-highlights"><i class="fas fa-draw-polygon" style="color:#66bb6a"></i> مناطق التقاطع</label>
+</div>
+</div>
+</liquid-glass-effect>
+</div>
 <script>
+// Define liquid-glass-effect custom element
+class LiquidGlassEffect extends HTMLElement {
+  connectedCallback() {
+    const content = this.innerHTML;
+    this.innerHTML = \`
+      <div class="liquidGlass-wrapper">
+        <div class="liquidGlass-effect"></div>
+        <div class="liquidGlass-tint"></div>
+        <div class="liquidGlass-shine"></div>
+        <div class="liquidGlass-content">\${content}</div>
+      </div>
+    \`;
+  }
+}
+customElements.define('liquid-glass-effect', LiquidGlassEffect);
+
 const mapData = ${mapDataJSON};
 let mapView = null; // Store view reference for zoom function
 let highlightLayer = null; // Store highlight layer reference
@@ -418,7 +569,10 @@ script.onload = function() {
       container: "mapView",
       map: map,
       center: [41.69, 27.52], // Hail coordinates
-      zoom: 10
+      zoom: 10,
+      ui: {
+        components: [] // Remove all default UI components (zoom, attribution, etc.)
+      }
     });
     
     mapView = view; // Store reference for zoom function
@@ -449,29 +603,24 @@ script.onload = function() {
 
     map.addMany([intersectedFeaturesGL, bufferLayerGL, uploadedLayerGL, highlightsGL, highlightLayer]);
 
-    // Create custom layer list with liquid glass styling matching main map
-    const customLayerList = document.createElement("div");
-    customLayerList.id = "customLayerList";
-    customLayerList.innerHTML = "<div style=\\"position: absolute; top: 15px; right: 15px; max-width: 320px; direction: rtl; border-radius: 18px; background: rgb(45 42 42 / 38%); font-family: Cairo, Segoe UI, Tahoma, sans-serif; z-index: 10;\\"><div style=\\"background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(15px); border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.4); padding: 16px;\\"><h3 style=\\"margin: 0 0 16px 0; color: rgba(255, 255, 255, 0.95); font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);\\"><i class=\\"fas fa-layer-group\\" style=\\"color: #11D0BC;\\"></i>الطبقات</h3><div class=\\"report-layer-item\\" style=\\"display: flex; align-items: center; padding: 12px; border-radius: 8px; margin-bottom: 8px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.15s ease; direction: rtl; gap: 8px;\\"><input type=\\"checkbox\\" id=\\"toggle-uploaded\\" checked style=\\"width: 18px; height: 18px; cursor: pointer; accent-color: #1976d2; margin: 0; flex-shrink: 0;\\"><label for=\\"toggle-uploaded\\" style=\\"flex: 1; cursor: pointer; color: rgba(255, 255, 255, 0.95); font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); margin: 0; text-align: right;\\"><i class=\\"fas fa-file-upload\\" style=\\"color: #FFC107; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));\\"></i>الطبقة المرفوعة</label></div><div class=\\"report-layer-item\\" style=\\"display: flex; align-items: center; padding: 12px; border-radius: 8px; margin-bottom: 8px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.15s ease; direction: rtl; gap: 8px;\\"><input type=\\"checkbox\\" id=\\"toggle-buffer\\" checked style=\\"width: 18px; height: 18px; cursor: pointer; accent-color: #1976d2; margin: 0; flex-shrink: 0;\\"><label for=\\"toggle-buffer\\" style=\\"flex: 1; cursor: pointer; color: rgba(255, 255, 255, 0.95); font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); margin: 0; text-align: right;\\"><i class=\\"fas fa-circle-notch\\" style=\\"color: #00FFFF; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));\\"></i>منطقة البحث</label></div><div class=\\"report-layer-item\\" style=\\"display: flex; align-items: center; padding: 12px; border-radius: 8px; margin-bottom: 8px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.15s ease; direction: rtl; gap: 8px;\\"><input type=\\"checkbox\\" id=\\"toggle-intersected\\" checked style=\\"width: 18px; height: 18px; cursor: pointer; accent-color: #1976d2; margin: 0; flex-shrink: 0;\\"><label for=\\"toggle-intersected\\" style=\\"flex: 1; cursor: pointer; color: rgba(255, 255, 255, 0.95); font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); margin: 0; text-align: right;\\"><i class=\\"fas fa-map\\" style=\\"color: #2196F3; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));\\"></i>المعالم المتقاطعة</label></div><div class=\\"report-layer-item\\" style=\\"display: flex; align-items: center; padding: 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.15s ease; direction: rtl; gap: 8px;\\"><input type=\\"checkbox\\" id=\\"toggle-highlights\\" checked style=\\"width: 18px; height: 18px; cursor: pointer; accent-color: #1976d2; margin: 0; flex-shrink: 0;\\"><label for=\\"toggle-highlights\\" style=\\"flex: 1; cursor: pointer; color: rgba(255, 255, 255, 0.95); font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); margin: 0; text-align: right;\\"><i class=\\"fas fa-draw-polygon\\" style=\\"color: #4CAF50; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));\\"></i>مناطق التقاطع</label></div></div></div>";
-    
-    document.body.appendChild(customLayerList);
-    
-    // Add event listeners for layer toggles
-    document.getElementById("toggle-uploaded").addEventListener("change", (e) => {
-      uploadedLayerGL.visible = e.target.checked;
-    });
-    
-    document.getElementById("toggle-buffer").addEventListener("change", (e) => {
-      bufferLayerGL.visible = e.target.checked;
-    });
-    
-    document.getElementById("toggle-intersected").addEventListener("change", (e) => {
-      intersectedFeaturesGL.visible = e.target.checked;
-    });
-    
-    document.getElementById("toggle-highlights").addEventListener("change", (e) => {
-      highlightsGL.visible = e.target.checked;
-    });
+    // Add event listeners for layer toggles (using the HTML layer list panel)
+    setTimeout(() => {
+      document.getElementById("toggle-uploaded").addEventListener("change", (e) => {
+        uploadedLayerGL.visible = e.target.checked;
+      });
+      
+      document.getElementById("toggle-buffer").addEventListener("change", (e) => {
+        bufferLayerGL.visible = e.target.checked;
+      });
+      
+      document.getElementById("toggle-intersected").addEventListener("change", (e) => {
+        intersectedFeaturesGL.visible = e.target.checked;
+      });
+      
+      document.getElementById("toggle-highlights").addEventListener("change", (e) => {
+        highlightsGL.visible = e.target.checked;
+      });
+    }, 200);
 
     // Helper function to create geometry from JSON
     function createGeometry(geomJSON) {

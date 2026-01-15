@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <title>GIS Web App</title>
+  <title>تطبيق نظم المعلومات الجغرافية</title>
   <link rel="stylesheet" href="https://js.arcgis.com/4.32/esri/themes/light/main.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
@@ -120,17 +120,17 @@
   <div class="main-toolbar">
     <liquid-glass-effect>
       <div class="toolbar-group">
-        <button class="toolbar-btn" id="uploadBtn" title="Upload Files">
+        <button class="toolbar-btn" id="uploadBtn" title="رفع ملفات">
           <i class="fas fa-cloud-upload-alt"></i>
           <!--         <span class="toolbar-label">Upload</span> -->
           <span class="toolbar-label">رفع ملف</span>
         </button>
-        <button class="toolbar-btn" id="layersBtn" title="Layers">
+        <button class="toolbar-btn" id="layersBtn" title="الطبقات">
           <i class="fas fa-layer-group"></i>
           <!--         <span class="toolbar-label">Layers</span> -->
           <span class="toolbar-label">الطبقات</span>
         </button>
-        <button class="toolbar-btn" id="basemapBtn" title="Basemap">
+        <button class="toolbar-btn" id="basemapBtn" title="خريطة الأساس">
           <i class="fas fa-map"></i>
           <!--         <span class="toolbar-label">Basemap</span> -->
           <span class="toolbar-label">خريطة الأساس</span>
@@ -140,16 +140,16 @@
       <div class="toolbar-separator"></div>
   
       <div class="toolbar-group">
-        <!-- <button class="toolbar-btn" id="measureBtn" title="Measure">
+        <!-- <button class="toolbar-btn" id="measureBtn" title="قياس">
                <i class="fas fa-ruler-combined"></i>
                <span class="toolbar-label">Measure</span>
              </button> -->
-        <button class="toolbar-btn" id="drawBtn" title="Draw">
+        <button class="toolbar-btn" id="drawBtn" title="الرسم">
           <i class="fas fa-pencil-alt"></i>
           <!--         <span class="toolbar-label">Draw</span> -->
           <span class="toolbar-label">الرسم</span>
         </button>
-        <button class="toolbar-btn" id="locateBtn" title="My Location">
+        <button class="toolbar-btn" id="locateBtn" title="موقعي">
           <i class="fas fa-crosshairs"></i>
           <!--         <span class="toolbar-label">Locate</span> -->
           <span class="toolbar-label">موقعي</span>
@@ -159,40 +159,40 @@
       <div class="toolbar-separator"></div>
   
       <div class="toolbar-group">
-        <button class="toolbar-btn" id="analysisBtn" title="Analysis">
+        <button class="toolbar-btn" id="analysisBtn" title="تحليل">
           <i class="fas fa-chart-area"></i>
           <!--         <span class="toolbar-label">Analysis</span> -->
           <span class="toolbar-label">تحليل</span>
         </button>
-        <!-- <button class="toolbar-btn" id="visualizeBtn" title="Visualization">
+        <!-- <button class="toolbar-btn" id="visualizeBtn" title="عرض">
           <i class="fas fa-fire"></i>
           <span class="toolbar-label">عرض</span>
         </button> -->
 
-        <!-- <button class="toolbar-btn" id="swipeBtn" title="Swipe">
+        <!-- <button class="toolbar-btn" id="swipeBtn" title="مقارنة">
           <i class="fas fa-arrows-alt-h"></i>
           <span class="toolbar-label">مقارنة</span>
         </button> -->
   
-        <button class="toolbar-btn" id="classificationBtn" title="Classification">
+        <button class="toolbar-btn" id="classificationBtn" title="تصنيف">
           <i class="fas fa-palette"></i>
           <!--         <span class="toolbar-label">Classify</span> -->
           <span class="toolbar-label">تصنيف</span>
         </button>
   
-        <button class="toolbar-btn" id="tableBtn" onclick="toggleAttributeTable()" title="Attribute Table">
+        <button class="toolbar-btn" id="tableBtn" onclick="toggleAttributeTable()" title="جدول البيانات">
           <i class="fas fa-table"></i>
           <!--         <span class="toolbar-label">Table</span> -->
           <span class="toolbar-label">جدول البيانات</span>
         </button>
         
         <!-- COMMENTED OUT - Reports and Advanced Search tabs temporarily disabled -->
-        <!-- <button class="toolbar-btn" id="reportsBtn" title="Reports">
+        <!-- <button class="toolbar-btn" id="reportsBtn" title="التقارير">
           <i class="fas fa-file-alt"></i>
           <span class="toolbar-label">التقارير</span>
         </button>
         
-        <button class="toolbar-btn" id="advancedSearchBtn" title="Advanced Search">
+        <button class="toolbar-btn" id="advancedSearchBtn" title="بحث متقدم">
           <i class="fas fa-search-plus"></i>
           <span class="toolbar-label">بحث متقدم</span>
         </button> -->
@@ -201,16 +201,16 @@
       <div class="toolbar-separator"></div>
   
       <div class="toolbar-group">
-        <!-- <button class="toolbar-btn" onclick="toggleWidget('legend')" title="Legend">
+        <!-- <button class="toolbar-btn" onclick="toggleWidget('legend')" title="مفتاح الخريطة">
           <i class="fas fa-list"></i>
           <span class="toolbar-label">مفتاح الخريطة</span>
         </button> -->
-        <button class="toolbar-btn" onclick="toggleWidget('bookmarks')" title="Bookmarks">
+        <button class="toolbar-btn" onclick="toggleWidget('bookmarks')" title="العلامات المرجعية">
           <i class="fas fa-bookmark"></i>
           <!--         <span class="toolbar-label">Bookmarks</span> -->
           <span class="toolbar-label">العلامات المرجعية</span>
         </button>
-        <button class="toolbar-btn" onclick="toggleWidget('print')" title="Print">
+        <button class="toolbar-btn" onclick="toggleWidget('print')" title="طباعة">
           <i class="fas fa-print"></i>
           <!--         <span class="toolbar-label">Print</span> -->
           <span class="toolbar-label">طباعة</span>
@@ -225,7 +225,7 @@
   <!-- Side Panel Container -->
   <div class="side-panel" id="sidePanel">
     <div class="side-panel-header">
-      <h2 id="sidePanelTitle">Panel</h2>
+      <h2 id="sidePanelTitle">لوحة</h2>
       <button class="side-panel-close" id="sidePanelClose">
         <i class="fas fa-times"></i>
       </button>
@@ -246,37 +246,37 @@
 
     <!-- Tour Button - User can start manually -->
     <liquid-glass-effect>
-      <button class="quick-action-btn" onclick="manuallyStartTour()" title="Feature Tour">
+      <button class="quick-action-btn" onclick="manuallyStartTour()" title="جولة تعريفية">
         <i class="fas fa-route"></i>
       </button>
     </liquid-glass-effect>
 
     <liquid-glass-effect>
-      <button class="quick-action-btn" onclick="zoomIn()" title="Zoom In">
+      <button class="quick-action-btn" onclick="zoomIn()" title="تكبير">
         <i class="fas fa-plus"></i>
       </button>
     </liquid-glass-effect>
 
     <liquid-glass-effect>
-      <button class="quick-action-btn" onclick="zoomOut()" title="Zoom Out">
+      <button class="quick-action-btn" onclick="zoomOut()" title="تصغير">
         <i class="fas fa-minus"></i>
       </button>
     </liquid-glass-effect>
 
     <liquid-glass-effect>
-      <button class="quick-action-btn" onclick="toggleWidget('home')" title="Home">
+      <button class="quick-action-btn" onclick="toggleWidget('home')" title="الرئيسية">
         <i class="fas fa-home"></i>
       </button>
     </liquid-glass-effect>
 
     <liquid-glass-effect>
-      <button class="quick-action-btn" onclick="toggleWidget('fullscreen')" title="Fullscreen">
+      <button class="quick-action-btn" onclick="toggleWidget('fullscreen')" title="ملء الشاشة">
         <i class="fas fa-expand"></i>
       </button>
     </liquid-glass-effect>
 
     <liquid-glass-effect>
-      <button class="quick-action-btn" id="clearBtn" title="Clear All">
+      <button class="quick-action-btn" id="clearBtn" title="مسح الكل">
         <i class="fas fa-trash"></i>
       </button>
     </liquid-glass-effect>
@@ -294,7 +294,7 @@
     <!-- Mobile Toolbar Menu -->
   <div class="mobile-toolbar-menu" id="mobileToolbarMenu">
     <div class="mobile-menu-header">
-      <h3>Tools</h3>
+      <h3>الأدوات</h3>
       <button class="mobile-menu-close" id="mobileMenuClose">
         <i class="fas fa-times"></i>
       </button>
@@ -376,8 +376,8 @@
   <div class="coordinates-display">
     <liquid-glass-effect>
       <img src="assets/images/mdi--location.svg" alt="">
-      <span id="coordDisplay">Move cursor over map</span>
-      <button id="copyCoords" class="copy-coords-btn" title="Copy coordinates">
+      <span id="coordDisplay">حرك المؤشر فوق الخريطة</span>
+      <button id="copyCoords" class="copy-coords-btn" title="نسخ الإحداثيات">
         <img src="assets/images/fa6-solid--copy.svg" alt="">
       </button>
     </liquid-glass-effect>
@@ -400,8 +400,8 @@
             <div class="drop-zone-icon">
               <i class="fas fa-cloud-upload-alt"></i>
             </div>
-            <h3>Drop files here</h3>
-            <p>or click to browse</p>
+            <h3>أسقط الملفات هنا</h3>
+            <p>أو انقر للتصفح</p>
             <div class="supported-formats">
               <span class="format-badge">CSV</span>
               <span class="format-badge">GeoJSON</span>
@@ -419,7 +419,7 @@
           <div id="layerList" class="layer-list">
             <div class="empty-state">
               <i class="fas fa-layer-group"></i>
-              <p>No layers loaded</p>
+              <p>لا توجد طبقات محملة</p>
             </div>
           </div>
         </liquid-glass-effect>
@@ -433,52 +433,52 @@
           <div class="basemap-gallery">
             <div class="basemap-item" data-basemap="topo">
               <div class="basemap-thumbnail">
-                <img src="https://js.arcgis.com/4.32/esri/images/basemap/topo.jpg" alt="Topo">
+                <img src="https://js.arcgis.com/4.32/esri/images/basemap/topo.jpg" alt="طبوغرافي">
                 <div class="basemap-check"><i class="fas fa-check"></i></div>
               </div>
-              <span>Topographic</span>
+              <span>طبوغرافي</span>
             </div>
             <div class="basemap-item" data-basemap="streets">
               <div class="basemap-thumbnail">
-                <img src="https://js.arcgis.com/4.32/esri/images/basemap/streets.jpg" alt="Streets">
+                <img src="https://js.arcgis.com/4.32/esri/images/basemap/streets.jpg" alt="شوارع">
                 <div class="basemap-check"><i class="fas fa-check"></i></div>
               </div>
-              <span>Streets</span>
+              <span>شوارع</span>
             </div>
             <div class="basemap-item" data-basemap="satellite">
               <div class="basemap-thumbnail">
-                <img src="https://js.arcgis.com/4.32/esri/images/basemap/satellite.jpg" alt="Satellite">
+                <img src="https://js.arcgis.com/4.32/esri/images/basemap/satellite.jpg" alt="قمر صناعي">
                 <div class="basemap-check"><i class="fas fa-check"></i></div>
               </div>
-              <span>Satellite</span>
+              <span>قمر صناعي</span>
             </div>
             <div class="basemap-item active" data-basemap="hybrid">
               <div class="basemap-thumbnail">
-                <img src="https://js.arcgis.com/4.32/esri/images/basemap/hybrid.jpg" alt="Hybrid">
+                <img src="https://js.arcgis.com/4.32/esri/images/basemap/hybrid.jpg" alt="هجين">
                 <div class="basemap-check"><i class="fas fa-check"></i></div>
               </div>
-              <span>Hybrid</span>
+              <span>هجين</span>
             </div>
             <div class="basemap-item" data-basemap="dark-gray">
               <div class="basemap-thumbnail">
-                <img src="https://js.arcgis.com/4.32/esri/images/basemap/dark-gray.jpg" alt="Dark">
+                <img src="https://js.arcgis.com/4.32/esri/images/basemap/dark-gray.jpg" alt="رمادي داكن">
                 <div class="basemap-check"><i class="fas fa-check"></i></div>
               </div>
-              <span>Dark Gray</span>
+              <span>رمادي داكن</span>
             </div>
             <div class="basemap-item" data-basemap="gray">
               <div class="basemap-thumbnail">
-                <img src="https://js.arcgis.com/4.32/esri/images/basemap/gray.jpg" alt="Gray">
+                <img src="https://js.arcgis.com/4.32/esri/images/basemap/gray.jpg" alt="رمادي فاتح">
                 <div class="basemap-check"><i class="fas fa-check"></i></div>
               </div>
-              <span>Light Gray</span>
+              <span>رمادي فاتح</span>
             </div>
             <div class="basemap-item" data-basemap="oceans">
               <div class="basemap-thumbnail">
-                <img src="https://js.arcgis.com/4.32/esri/images/basemap/oceans.jpg" alt="Oceans">
+                <img src="https://js.arcgis.com/4.32/esri/images/basemap/oceans.jpg" alt="محيطات">
                 <div class="basemap-check"><i class="fas fa-check"></i></div>
               </div>
-              <span>Oceans</span>
+              <span>محيطات</span>
             </div>
           </div>
         </liquid-glass-effect>
@@ -490,35 +490,35 @@
       <div class="panel-section">
         <liquid-glass-effect>
           <div class="drawing-tools">
-            <button class="draw-tool-btn" data-tool="point" title="Draw Point">
+            <button class="draw-tool-btn" data-tool="point" title="رسم نقطة">
               <i class="fas fa-map-marker-alt"></i>
-              <span>Point</span>
+              <span>نقطة</span>
             </button>
-            <button class="draw-tool-btn" data-tool="polyline" title="Draw Line">
+            <button class="draw-tool-btn" data-tool="polyline" title="رسم خط">
               <i class="fas fa-route"></i>
-              <span>Line</span>
+              <span>خط</span>
             </button>
-            <button class="draw-tool-btn" data-tool="polygon" title="Draw Polygon">
+            <button class="draw-tool-btn" data-tool="polygon" title="رسم مضلع">
               <i class="fas fa-draw-polygon"></i>
-              <span>Polygon</span>
+              <span>مضلع</span>
             </button>
-            <button class="draw-tool-btn" data-tool="rectangle" title="Draw Rectangle">
+            <button class="draw-tool-btn" data-tool="rectangle" title="رسم مستطيل">
               <i class="fas fa-vector-square"></i>
-              <span>Rectangle</span>
+              <span>مستطيل</span>
             </button>
-            <button class="draw-tool-btn" data-tool="circle" title="Draw Circle">
+            <button class="draw-tool-btn" data-tool="circle" title="رسم دائرة">
               <i class="fas fa-circle"></i>
-              <span>Circle</span>
+              <span>دائرة</span>
             </button>
           </div>
 
           <div class="drawing-settings">
             <div class="setting-row">
-              <label><i class="fas fa-palette"></i> Color</label>
+              <label><i class="fas fa-palette"></i> اللون</label>
               <input type="color" id="drawColor" value="#2196F3" class="color-picker">
             </div>
             <div class="setting-row">
-              <label><i class="fas fa-adjust"></i> Opacity</label>
+              <label><i class="fas fa-adjust"></i> الشفافية</label>
               <div class="slider-container">
                 <input type="range" id="drawOpacity" min="0" max="100" value="70" class="opacity-slider">
                 <span class="slider-value">70%</span>
@@ -526,7 +526,7 @@
             </div>
             <button class="clear-drawings-btn" id="clearDrawings" type="button">
               <i class="fas fa-eraser"></i> 
-              Clear All Drawings
+              مسح جميع الرسومات
             </button>
           </div>
         </liquid-glass-effect>
@@ -542,36 +542,36 @@
               <div class="analysis-icon">
                 <i class="fas fa-circle-notch"></i>
               </div>
-              <h4>Buffer</h4>
-              <p>Create buffer zones around features</p>
+              <h4>الحرم المكاني</h4>
+              <p>إنشاء حرم مكاني حول الظاهرات</p>
             </button>
             <button class="analysis-card" onclick="startIntersectAnalysis()">
               <div class="analysis-icon">
                 <i class="fas fa-object-group"></i>
               </div>
-              <h4>Intersect</h4>
-              <p>Find overlapping areas</p>
+              <h4>التقاطع</h4>
+              <p>إيجاد المناطق المتداخلة بين طبقتين</p>
             </button>
             <button class="analysis-card" onclick="startDistanceAnalysis()">
               <div class="analysis-icon">
                 <i class="fas fa-ruler-horizontal"></i>
               </div>
-              <h4>Distance</h4>
-              <p>Measure between features</p>
+              <h4>المسافة</h4>
+              <p>قياس المسافة بين المعالم</p>
             </button>
             <button class="analysis-card" onclick="startAreaAnalysis()">
               <div class="analysis-icon">
                 <i class="fas fa-vector-square"></i>
               </div>
-              <h4>Calculate Area</h4>
-              <p>Compute polygon areas</p>
+              <h4>حساب المساحة</h4>
+              <p>حساب مساحات المضلعات</p>
             </button>
             <button class="analysis-card analysis-card-full" id="intersectionAnalyzerBtnInTab" onclick="openIntersectionAnalyzerFromTab()">
               <div class="analysis-icon">
                 <i class="fas fa-project-diagram"></i>
               </div>
               <h4>تحليل التقاطعات</h4>
-              <p>Analyze spatial intersections between layers</p>
+              <p>تحليل التقاطعات المكانية بين الطبقات</p>
             </button>
           </div>
         </liquid-glass-effect>
@@ -583,7 +583,7 @@
       <div class="panel-section">
         <div class="viz-option">
           <div class="viz-header">
-            <h4><i class="fas fa-fire"></i> Heatmap</h4>
+            <h4><i class="fas fa-fire"></i> خريطة حرارية</h4>
             <label class="toggle-switch">
               <input type="checkbox" id="heatmapToggle" onchange="toggleHeatmap()">
               <span class="toggle-slider"></span>
@@ -591,17 +591,17 @@
           </div>
           <div class="viz-controls" id="heatmapControls" style="display: none;">
             <select id="heatmapLayerSelect" class="select-input">
-              <option value="">Select point layer...</option>
+              <option value="">اختر طبقة نقطية...</option>
             </select>
             <button class="settings-btn" onclick="showHeatmapSettings()" id="heatmapSettingsBtn">
-              <i class="fas fa-cog"></i> Settings
+              <i class="fas fa-cog"></i> الإعدادات
             </button>
           </div>
         </div>
 
         <div class="viz-option">
           <div class="viz-header">
-            <h4><i class="fas fa-clock"></i> Time Animation</h4>
+            <h4><i class="fas fa-clock"></i> الرسوم المتحركة الزمنية</h4>
             <label class="toggle-switch">
               <input type="checkbox" id="timeToggle" onchange="toggleTimeControls()">
               <span class="toggle-slider"></span>
@@ -609,12 +609,12 @@
           </div>
           <div class="viz-controls" id="timeControlsPanel" style="display: none;">
             <select id="timeLayerSelect" class="select-input">
-              <option value="">Select time-enabled layer...</option>
+              <option value="">اختر طبقة زمنية...</option>
             </select>
             <div class="time-field-select" style="display: none;">
-              <label class="form-label">Date Field:</label>
+              <label class="form-label">حقل التاريخ:</label>
               <select id="timeFieldSelect" class="select-input">
-                <option value="">Select date field...</option>
+                <option value="">اختر حقل التاريخ...</option>
               </select>
             </div>
             <div class="time-slider-container" style="display: none;">
@@ -664,10 +664,10 @@
 
             <div class="classification-actions" style="display: none;">
               <button class="action-btn primary" onclick="applyClassification()">
-                <i class="fas fa-paint-brush"></i> Apply Classification
+                <i class="fas fa-paint-brush"></i> تطبيق التصنيف
               </button>
               <button class="action-btn secondary" onclick="resetClassification()">
-                <i class="fas fa-undo"></i> Reset
+                <i class="fas fa-undo"></i> إعادة تعيين
               </button>
             </div>
           </div>
@@ -857,16 +857,16 @@
   <!-- Distance Panel -->
   <div id="distancePanel" class="custom-widget distance-widget hidden" data-widget-name="Distance">
     <div class="widget-header">
-      <h3><i class="fas fa-ruler-horizontal"></i> Distance Measurement</h3>
+      <h3><i class="fas fa-ruler-horizontal"></i> قياس المسافة</h3>
       <button class="widget-close" onclick="closeDistancePanel()">
         <i class="fas fa-times"></i>
       </button>
     </div>
     <div class="widget-content">
-      <p class="help-text">Click on two features to measure distance</p>
+      <p class="help-text">انقر على معلمين لقياس المسافة بينهما</p>
       <div id="distanceResult" class="analysis-result"></div>
       <button class="action-btn secondary" onclick="clearDistanceMeasurement()">
-        Clear Measurement
+        مسح القياس
       </button>
     </div>
   </div>
@@ -876,14 +876,14 @@
     <!-- Bookmarks Widget -->
     <div id="bookmarksWidget" class="custom-widget hidden" data-widget-name="Bookmarks">
       <div class="widget-header">
-        <h3><i class="fas fa-bookmark"></i> Bookmarks</h3>
+        <h3><i class="fas fa-bookmark"></i> العلامات المرجعية</h3>
         <button class="widget-close" onclick="toggleWidget('bookmarks')">
           <i class="fas fa-times"></i>
         </button>
       </div>
       <div class="widget-content">
         <button id="addBookmark" class="action-btn primary">
-          <i class="fas fa-plus"></i> Add Current View
+          <i class="fas fa-plus"></i> إضافة العرض الحالي
         </button>
         <div id="bookmarksList" class="bookmarks-list"></div>
       </div>
@@ -892,7 +892,7 @@
     <!-- Print Widget -->
     <div id="printWidget" class="custom-widget hidden" data-widget-name="Print">
       <div class="widget-header">
-        <h3><i class="fas fa-print"></i> Print Map</h3>
+        <h3><i class="fas fa-print"></i> طباعة الخريطة</h3>
         <button class="widget-close" onclick="toggleWidget('print')">
           <i class="fas fa-times"></i>
         </button>
@@ -903,7 +903,7 @@
     <!-- Measurement Results Widget -->
     <div id="measurementResults" class="custom-widget hidden" data-widget-name="Measurements">
       <div class="widget-header">
-        <h3><i class="fas fa-ruler-combined"></i> Measurement Results</h3>
+        <h3><i class="fas fa-ruler-combined"></i> نتائج القياس</h3>
         <button class="widget-close" onclick="closeMeasurementResults()">
           <i class="fas fa-times"></i>
         </button>
@@ -915,7 +915,7 @@
   <!-- Custom Popup -->
   <div id="customPopup" class="custom-popup hidden">
     <div class="popup-header">
-      <h3 id="popupTitle">Feature Information</h3>
+      <h3 id="popupTitle">معلومات المعلم</h3>
       <button class="popup-close" onclick="closeCustomPopup()">
         <i class="fas fa-times"></i>
       </button>
@@ -929,7 +929,7 @@
       <div class="attribute-table-header">
         <div class="table-title">
           <i class="fas fa-table"></i>
-          <h3>Attribute Table</h3>
+          <h3>جدول البيانات</h3>
         </div>
         <div class="table-controls">
           <select id="tableRegionSelect" class="select-input">
@@ -1033,7 +1033,7 @@
     <div class="modal-overlay" onclick="closeBufferModal()"></div>
     <div class="modal-content">
       <div class="modal-header">
-        <h3><i class="fas fa-circle-notch"></i> Buffer Analysis</h3>
+        <h3><i class="fas fa-circle-notch"></i> تحليل الحرم المكاني</h3>
         <button class="modal-close" onclick="closeBufferModal()">
           <i class="fas fa-times"></i>
         </button>
@@ -1062,25 +1062,25 @@
           <div class="draw-tools-grid">
             <button class="draw-option-btn" onclick="startBufferDrawing('point')">
               <i class="fas fa-map-marker-alt"></i>
-              <span>Point</span>
+              <span>نقطة</span>
             </button>
             <button class="draw-option-btn" onclick="startBufferDrawing('polyline')">
               <i class="fas fa-route"></i>
-              <span>Line</span>
+              <span>خط</span>
             </button>
             <button class="draw-option-btn" onclick="startBufferDrawing('polygon')">
               <i class="fas fa-draw-polygon"></i>
-              <span>Polygon</span>
+              <span>مضلع</span>
             </button>
           </div>
           <p class="help-text" id="bufferDrawHelp" style="display: none;">
-            <i class="fas fa-info-circle"></i> Click on the map to draw features
+            <i class="fas fa-info-circle"></i> انقر على الخريطة لرسم الظاهرات
           </p>
         </div>
 
         <div class="form-row">
           <div class="form-group flex-1">
-            <label class="form-label">مسافة المنطقة العازلة</label>
+            <label class="form-label">مسافة الحرم المكاني</label>
             <input type="number" id="bufferDistance" value="100" class="input-field" min="0">
           </div>
           <div class="form-group flex-1">
@@ -1097,12 +1097,12 @@
         <div class="form-group">
           <label class="checkbox-label">
             <input type="checkbox" id="bufferUnion" checked>
-            <span>Union overlapping buffers</span>
+            <span>دمج مناطق الحرم المكاني المتداخلة</span>
           </label>
         </div>
 
         <button class="action-btn primary full-width" onclick="executeBuffer()">
-          <i class="fas fa-play"></i> Execute Analysis
+          <i class="fas fa-play"></i> تنفيذ التحليل
         </button>
       </div>
     </div>
@@ -1214,7 +1214,7 @@
     <div class="modal-overlay" onclick="closeHeatmapSettings()"></div>
     <div class="modal-content modal-small">
       <div class="modal-header">
-        <h3><i class="fas fa-fire"></i> Heatmap Settings</h3>
+        <h3><i class="fas fa-fire"></i> إعدادات الخريطة الحرارية</h3>
         <button class="modal-close" onclick="closeHeatmapSettings()">
           <i class="fas fa-times"></i>
         </button>
@@ -1229,63 +1229,63 @@
 
         <div class="form-group">
           <label class="form-label">
-            Radius: <span id="radiusValue" class="value-label">10</span>px
+            نصف القطر: <span id="radiusValue" class="value-label">10</span> بكسل
           </label>
           <input type="range" id="heatmapRadius" min="5" max="50" value="10" class="slider-input">
         </div>
 
         <div class="form-group">
           <label class="form-label">
-            Max Intensity: <span id="intensityValue" class="value-label">100</span>
+            أقصى كثافة: <span id="intensityValue" class="value-label">100</span>
           </label>
           <input type="range" id="heatmapIntensity" min="10" max="200" value="100" class="slider-input">
         </div>
 
         <div class="form-group">
           <label class="form-label">
-            Blur Radius: <span id="blurValue" class="value-label">15</span>px
+            نصف قطر الضبابية: <span id="blurValue" class="value-label">15</span> بكسل
           </label>
           <input type="range" id="heatmapBlur" min="5" max="30" value="15" class="slider-input">
         </div>
 
         <div class="form-group">
           <label class="form-label">
-            Min Density: <span id="minDensityValue" class="value-label">0</span>
+            أدنى كثافة: <span id="minDensityValue" class="value-label">0</span>
           </label>
           <input type="range" id="heatmapMinDensity" min="0" max="10" value="0" step="0.1" class="slider-input">
         </div>
 
         <div class="form-group">
           <label class="form-label">
-            Max Density: <span id="maxDensityValue" class="value-label">10</span>
+            أقصى كثافة: <span id="maxDensityValue" class="value-label">10</span>
           </label>
           <input type="range" id="heatmapMaxDensity" min="1" max="50" value="10" step="0.5" class="slider-input">
         </div>
 
         <div class="form-group">
-          <label class="form-label">Color Scheme</label>
+          <label class="form-label">نظام الألوان</label>
           <div class="color-schemes">
             <button class="color-scheme active" data-scheme="default" onclick="selectColorScheme('default')">
               <div class="color-gradient gradient-default"></div>
-              <span>Heat</span>
+              <span>حراري</span>
             </button>
             <button class="color-scheme" data-scheme="blue" onclick="selectColorScheme('blue')">
               <div class="color-gradient gradient-blue"></div>
-              <span>Cool</span>
+              <span>بارد</span>
             </button>
             <button class="color-scheme" data-scheme="green" onclick="selectColorScheme('green')">
               <div class="color-gradient gradient-green"></div>
-              <span>Nature</span>
+              <span>طبيعي</span>
             </button>
             <button class="color-scheme" data-scheme="purple" onclick="selectColorScheme('purple')">
               <div class="color-gradient gradient-purple"></div>
-              <span>Purple</span>
+              <span>بنفسجي</span>
             </button>
           </div>
         </div>
 
         <button class="action-btn primary full-width" onclick="applyHeatmapSettings()">
-          <i class="fas fa-check"></i> Apply Settings
+          <i class="fas fa-check"></i> تطبيق الإعدادات
         </button>
       </div>
     </div>
@@ -1296,7 +1296,7 @@
     <div class="modal-overlay" onclick="closeExportModal()"></div>
     <div class="modal-content modal-small">
       <div class="modal-header">
-        <h3><i class="fas fa-download"></i> Export Data</h3>
+        <h3><i class="fas fa-download"></i> تصدير البيانات</h3>
         <button class="modal-close" onclick="closeExportModal()">
           <i class="fas fa-times"></i>
         </button>
@@ -1310,7 +1310,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label">Export Format</label>
+          <label class="form-label">صيغة التصدير</label>
           <div class="export-formats">
             <button class="export-format-btn" onclick="exportData('csv')">
               <i class="fas fa-file-csv"></i>

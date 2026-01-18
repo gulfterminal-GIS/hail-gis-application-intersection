@@ -154,7 +154,7 @@ export async function generateInteractiveReportHTML(intersectionAnalyzer, groupe
 <td style="text-align:center"><span class="row-number">${i + 1}</span></td>
 <td><span class="feature-name"><i class="fas fa-map-pin"></i> ${featureName}</span></td>
 <td style="text-align:center"><span class="area-badge"><i class="fas ${areaIcon}"></i> ${areaText}</span></td>
-<td style="text-align:center"><button class="zoom-btn" data-feature-index="${featureIndex}" onclick="zoomToFeature(${featureIndex})"><i class="fas fa-search-plus"></i> تكبير</button></td>
+<td style="text-align:center"><button class="zoom-btn" data-feature-index="${featureIndex}" onclick="zoomToFeature(${featureIndex})"><i class="fas fa-info-circle"></i></button></td>
 </tr>`;
       featureIndex++;
     }
@@ -210,6 +210,7 @@ export async function generateInteractiveReportHTML(intersectionAnalyzer, groupe
 }
 .liquidGlass-content {
   z-index: 3;
+  overflow: auto;
   width: 100%;
   pointer-events: auto;
 }
@@ -219,7 +220,7 @@ export async function generateInteractiveReportHTML(intersectionAnalyzer, groupe
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Cairo','Arial',sans-serif;direction:rtl;overflow:hidden;height:100vh;width:100vw;background:transparent}
 #mapView{position:fixed;top:0;right:0;width:100%;height:100%;z-index:1}
-.report-panel{position:fixed;top:0;left:0;width:35%;height:100vh;background:transparent;overflow-y:auto;z-index:2;animation:slideInLeft 0.6s cubic-bezier(0.34,1.56,0.64,1);padding:15px}
+.report-panel{position:fixed;top:0;left:0;width:27%;height:100vh;background:transparent;overflow-y:auto;z-index:2;animation:slideInLeft 0.6s cubic-bezier(0.34,1.56,0.64,1);padding:15px}
 .report-panel > liquid-glass-effect{display:block;height:100%}
 .report-panel > liquid-glass-effect > .liquidGlass-wrapper{border-radius:20px;border:1px solid rgba(255,255,255,0.25);backdrop-filter:blur(20px);height:100%;overflow-y:auto}
 @keyframes slideInLeft{from{opacity:0;transform:translateX(-100%)}to{opacity:1;transform:translateX(0)}}
@@ -274,35 +275,41 @@ th{padding:14px 12px;text-align:right;font-weight:700;color:rgba(255,255,255,0.9
 td{padding:14px 7px;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,255,255,0.85);font-size:13px}
 tbody tr{transition:all 0.2s ease}
 tbody tr:hover{background:rgba(255,255,255,0.08)}
+tbody tr.highlighted{background:rgba(255,193,7,0.25)!important;border-left:4px solid #FFC107;box-shadow:inset 0 0 20px rgba(255,193,7,0.2)}
+tbody tr.highlighted .row-number{background:linear-gradient(135deg,#FFC107 0%,#FFB300 100%);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 2px 8px rgba(255,193,7,0.5)}50%{box-shadow:0 4px 16px rgba(255,193,7,0.8)}}
 .row-number{background:linear-gradient(135deg,rgb(61 65 69 / 95%) 0%,rgb(61 65 69 / 95%) 100%);color:#fff;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,0.3)}
 .feature-name{text-shadow: 0 1px 2px #000, 0 0 6px #000;font-weight:600;color:#fffffff2;}
 .feature-name i{color:rgb(61 65 69 / 95%);margin-left:5px}
 .area-badge{display:inline-block;background:linear-gradient(135deg,rgb(61 65 69 / 95%) 0%,rgb(61 65 69 / 95%) 100%);color:#fff;padding:6px 14px;border-radius:20px;font-weight:600;font-size:11px;box-shadow:0 2px 8px rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.2)}
-.zoom-btn{background:linear-gradient(135deg,rgb(61 65 69 / 95%) 0%, rgb(61 65 69 / 95%) 100%);color:#fff;border:1px solid rgba(255,255,255,0.3);border-radius:12px;padding:8px 14px;cursor:pointer;font-size:12px;font-weight:600;transition:all 0.3s ease;font-family:'Cairo','Arial',sans-serif;box-shadow:0 2px 8px rgba(0,0,0,0.3)}
+.zoom-btn{background:linear-gradient(135deg,rgb(61 65 69 / 95%) 0%, rgb(61 65 69 / 95%) 100%);color:#fff;border:1px solid rgba(255,255,255,0.3);border-radius:12px;padding:6px 12px 3px 12px;cursor:pointer;font-size:12px;font-weight:600;transition:all 0.3s ease;font-family:'Cairo','Arial',sans-serif;box-shadow:0 2px 8px rgba(0,0,0,0.3)}
 .zoom-btn:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(25,118,210,0.5);background:linear-gradient(135deg,#1565c0 0%,#0d47a1 100%)}
-.zoom-btn i{margin-left:5px}
+.zoom-btn i{font-size:19px;}
 .footer{background:rgba(44,62,80,0.3);backdrop-filter:blur(15px);border-top:1px solid rgba(255,255,255,0.1);color:#fff;padding:20px;text-align:center;margin-top:20px}
 .footer p{margin:8px 0;opacity:0.9;font-size:12px;color:rgba(255,255,255,0.8)}
 .footer-logo{font-size:18px;font-weight:700;margin-bottom:8px;color:#fff}
-.legend{position:fixed;bottom:20px;right:20px;z-index:3;font-size:13px}
+.legend{position:fixed;bottom:20px;right:20px;z-index:3;font-size:13px;max-width:calc(100% - 40px)}
 .legend liquid-glass-effect{display:block}
 .legend .liquidGlass-wrapper{border-radius:16px;border:1px solid rgba(255,255,255,0.25);backdrop-filter:blur(20px)}
 .legend-content{padding:18px}
 .legend-title{font-weight:700;margin-bottom:12px;color:#fff;display:flex;align-items:center;gap:8px;text-shadow:0 2px 4px rgba(0,0,0,0.3)}
 .legend-title i{color:rgb(61 65 69 / 95%)}
-.legend-item{display:flex;align-items:center;gap:12px;margin:10px 0;color:rgba(255,255,255,0.9)}
-.legend-color{width:24px;height:24px;border-radius:6px;border:2px solid rgba(255,255,255,0.3);box-shadow:0 2px 8px rgba(0,0,0,0.3)}
-.layer-list-panel{position:fixed;top:20px;right:20px;z-index:3;font-size:13px;max-width:280px}
+.legend-items-container{display:flex;flex-wrap:wrap;gap:15px;align-items:center}
+.legend-item{display:flex;align-items:center;gap:8px;margin:0;color:rgba(255,255,255,0.9);white-space:nowrap}
+.legend-color{width:20px;height:20px;border-radius:6px;border:2px solid rgba(255,255,255,0.3);box-shadow:0 2px 8px rgba(0,0,0,0.3);flex-shrink:0}
+.layer-list-panel{position:fixed;top:20px;right:20px;z-index:3;font-size:13px;max-width:calc(100% - 40px)}
 .layer-list-panel liquid-glass-effect{display:block}
 .layer-list-panel .liquidGlass-wrapper{border-radius:16px;border:1px solid rgba(255,255,255,0.25);backdrop-filter:blur(20px)}
-.layer-list-content{padding:18px}
-.layer-list-title{font-weight:700;margin-bottom:15px;color:#fff;display:flex;align-items:center;gap:10px;text-shadow:0 2px 4px rgba(0,0,0,0.3);font-size:16px}
+.layer-list-content{padding:7px}
+.layer-list-title{font-weight:700;margin-bottom:12px;color:#fff;display:flex;align-items:center;gap:10px;text-shadow:0 2px 4px rgba(0,0,0,0.3);font-size:16px}
 .layer-list-title i{color:rgb(61 65 69 / 95%)}
+.layer-toggles-container{margin-bottom:-7px;display:flex;flex-wrap:wrap;gap:15px;align-items:center}
+.layer-toggle-item{display:flex;align-items:center;gap:10px;padding:0;margin:0;background:transparent;border-radius:0;border:none;transition:all 0.2s ease}
+.layer-toggle-item:hover{background:transparent;border:none;transform:none}
 .layer-toggle-item{display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:8px;background:rgba(255,255,255,0.05);border-radius:10px;border:1px solid rgba(255,255,255,0.1);transition:all 0.2s ease}
 .layer-toggle-item:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);transform:translateX(-3px)}
-.layer-toggle-item:last-child{margin-bottom:0}
 .layer-toggle-item input[type="checkbox"]{width:18px;height:18px;cursor:pointer;accent-color:rgb(61 65 69 / 95%);flex-shrink:0}
-.layer-toggle-item label{flex:1;cursor:pointer;color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;text-shadow:0 1px 3px rgba(0,0,0,0.3)}
+.layer-toggle-item label{cursor:pointer;color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;text-shadow:0 1px 3px rgba(0,0,0,0.3);white-space:nowrap}
 .layer-toggle-item label i{filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3))}
 #reportLayerList .esri-layer-list{background:transparent;color:rgba(255,255,255,0.95)}
 #reportLayerList .esri-layer-list__item{background:transparent;border-bottom:1px solid rgba(255,255,255,0.1);padding:8px 0}
@@ -315,7 +322,8 @@ tbody tr:hover{background:rgba(255,255,255,0.08)}
 #reportLayerList .esri-layer-list__item-actions-menu-item{color:rgba(255,255,255,0.95)}
 #reportLayerList .esri-layer-list__item-actions-menu-item:hover{background:rgba(255,255,255,0.1)}
 @media (max-width:1200px){.report-panel{width:45%}}
-@media (max-width:768px){.report-panel{width:100%}}
+@media (max-width:768px){.report-panel{width:100%}.legend,.layer-list-panel{max-width:calc(100% - 20px);right:10px}.legend{bottom:10px}.layer-list-panel{top:10px}.legend-items-container,.layer-toggles-container{gap:10px}.legend-item,.layer-toggle-item{font-size:12px}.legend-color{width:18px;height:18px}.custom-popup{width:90%;max-width:90%;right:5%;left:5%;transform:translateY(-50%)}}
+@media (max-width:480px){.legend-items-container,.layer-toggles-container{flex-direction:column;align-items:flex-start}.legend-item,.layer-toggle-item{width:100%}}
 ::-webkit-scrollbar{width:8px;height:8px}
 ::-webkit-scrollbar-track{background:transparent;border-radius:10px}
 ::-webkit-scrollbar-thumb{background:rgb(61 65 69 / 95%);border-radius:10px}
@@ -326,9 +334,9 @@ tbody tr:hover{background:rgba(255,255,255,0.08)}
 .report-panel > liquid-glass-effect > .liquidGlass-wrapper::-webkit-scrollbar-thumb:hover{background:rgb(81 85 89 / 95%)}
 .esri-ui-corner .esri-component,.esri-zoom,.esri-ui-top-left,.esri-attribution{display:none!important}
 .esri-view .esri-attribution{display:none!important}
-.custom-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1000;max-width:500px;width:90%;display:none}
-.custom-popup.show{display:block;animation:popupFadeIn 0.3s ease}
-@keyframes popupFadeIn{from{opacity:0;transform:translate(-50%,-50%) scale(0.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.custom-popup{position:fixed;top:52%;right:20px;transform:translateY(-50%);z-index:1000;max-width:350px;width:350px;display:none}
+.custom-popup.show{display:block;animation:popupSlideIn 1.1s ease}
+@keyframes popupSlideIn{from{opacity:0;transform:translateY(-50%) translateX(100%)}to{opacity:1;transform:translateY(-50%) translateX(0)}}
 .custom-popup liquid-glass-effect{display:block}
 .custom-popup .liquidGlass-wrapper{border-radius:20px;border:1px solid rgba(255,255,255,0.3);backdrop-filter:blur(20px);box-shadow:0 10px 40px rgba(0,0,0,0.5);display:flex;flex-direction:column}
 .popup-header{background:linear-gradient(135deg,rgb(61 65 69 / 95%) 0%,rgb(61 65 69 / 95%) 100%);color:#fff;padding:20px;display:flex;justify-content:space-between;align-items:center;border-radius:20px 20px 0 0;border-bottom:1px solid rgba(255,255,255,0.2);flex-shrink:0}
@@ -347,7 +355,7 @@ tbody tr:hover{background:rgba(255,255,255,0.08)}
 .attribute-label{font-weight:700;color:rgba(255,255,255,0.9);min-width:140px;flex-shrink:0;display:flex;align-items:center;gap:8px;font-size:13px}
 .attribute-label i{color:rgb(61 65 69 / 95%);font-size:14px}
 .attribute-value{color:rgba(255,255,255,0.85);flex:1;word-break:break-word;font-size:13px;text-shadow:0 1px 2px rgba(0,0,0,0.3)}
-.popup-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);backdrop-filter:blur(5px);z-index:999;display:none}
+.popup-overlay{position:fixed;top:0;left:0;z-index:999;display:none}
 .popup-overlay.show{display:block;animation:overlayFadeIn 0.3s ease}
 @keyframes overlayFadeIn{from{opacity:0}to{opacity:1}}
 </style>
@@ -434,7 +442,7 @@ ${reportContent}
 <div class="legend">
 <liquid-glass-effect>
 <div class="legend-content">
-<div class="legend-title"><i class="fas fa-map-marked-alt"></i> دليل الخريطة</div>
+<div class="legend-items-container">
 <div class="legend-item">
 <div class="legend-color" style="background:rgba(255,193,7,0.6);border-color:#FFC107"></div>
 <span>الطبقة المرفوعة</span>
@@ -452,12 +460,13 @@ ${reportContent}
 <span>مناطق التقاطع</span>
 </div>
 </div>
+</div>
 </liquid-glass-effect>
 </div>
 <div class="layer-list-panel">
 <liquid-glass-effect>
 <div class="layer-list-content">
-<div class="layer-list-title"><i class="fas fa-layer-group"></i> الطبقات</div>
+<div class="layer-toggles-container">
 <div class="layer-toggle-item">
 <input type="checkbox" id="toggle-uploaded" checked>
 <label for="toggle-uploaded"><i class="fas fa-file-upload" style="color:#FFC107"></i> الطبقة المرفوعة</label>
@@ -473,6 +482,7 @@ ${reportContent}
 <div class="layer-toggle-item">
 <input type="checkbox" id="toggle-highlights" checked>
 <label for="toggle-highlights"><i class="fas fa-draw-polygon" style="color:#66bb6a"></i> مناطق التقاطع</label>
+</div>
 </div>
 </div>
 </liquid-glass-effect>
@@ -525,6 +535,22 @@ window.zoomToFeature = function(featureIndex) {
   
   if (!geometry) return;
   
+  // Remove highlight from all table rows
+  document.querySelectorAll('tbody tr.highlighted').forEach(row => {
+    row.classList.remove('highlighted');
+  });
+  
+  // Add highlight to the clicked row
+  const clickedButton = document.querySelector('button[data-feature-index="' + featureIndex + '"]');
+  if (clickedButton) {
+    const row = clickedButton.closest('tr');
+    if (row) {
+      row.classList.add('highlighted');
+      // Scroll the row into view if needed
+      row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+  
   // Create proper geometry object based on structure
   require([
     "esri/geometry/Polygon",
@@ -553,10 +579,10 @@ window.zoomToFeature = function(featureIndex) {
     }
     
     if (geomObj) {
-      // Clear previous highlights
+      // Clear previous highlights (this removes the old highlight when clicking a new feature)
       highlightLayer.removeAll();
       
-      // Create highlight graphic with yellow flash effect
+      // Create persistent highlight graphic with yellow color
       const highlightGraphic = new Graphic({
         geometry: geomObj,
         symbol: {
@@ -572,21 +598,20 @@ window.zoomToFeature = function(featureIndex) {
         }
       });
       
+      // Add highlight - it will stay until another feature is clicked
       highlightLayer.add(highlightGraphic);
       
       // Zoom to the geometry
       mapView.goTo({
         target: geomObj,
-        zoom: geomObj.type === "point" ? 16 : 13
+        zoom: geomObj.type === "point" ? 16 : 10
       }).then(() => {
         // Show custom popup with feature attributes
         showCustomPopup(featureData);
       }).catch(err => console.error("Zoom error:", err));
       
-      // Remove highlight after 5 seconds
-      setTimeout(() => {
-        highlightLayer.remove(highlightGraphic);
-      }, 5000);
+      // Note: Highlight is now persistent - it will only be removed when another feature is clicked
+      // The highlightLayer.removeAll() at the beginning of this function handles that
     }
   });
 };

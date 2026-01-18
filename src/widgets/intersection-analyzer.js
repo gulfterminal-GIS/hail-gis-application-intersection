@@ -37,6 +37,7 @@ export class IntersectionAnalyzer {
     const uploadBtn = document.getElementById("intersectionUploadBtn");
     const applyBtn = document.getElementById("applyIntersectionBtn");
     const clearBtn = document.getElementById("clearIntersectionBtn");
+    const selectAllBtn = document.getElementById("selectAllLayersBtn");
 
     if (analyzerBtn) {
       analyzerBtn.addEventListener("click", () => this.togglePanel());
@@ -57,6 +58,10 @@ export class IntersectionAnalyzer {
 
     if (clearBtn) {
       clearBtn.addEventListener("click", () => this.clearAnalysis());
+    }
+
+    if (selectAllBtn) {
+      selectAllBtn.addEventListener("click", () => this.toggleSelectAll());
     }
 
     // Setup collapsible sections
@@ -137,6 +142,38 @@ export class IntersectionAnalyzer {
   }
 
   /**
+   * Toggle select all / deselect all layers
+   */
+  toggleSelectAll() {
+    const container = document.getElementById("intersectionLayersList");
+    if (!container) return;
+
+    const checkboxes = container.querySelectorAll('input[type="checkbox"]');
+    const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+    
+    // If all are checked, uncheck all. Otherwise, check all
+    const newState = !allChecked;
+    
+    checkboxes.forEach(checkbox => {
+      if (checkbox.checked !== newState) {
+        checkbox.checked = newState;
+        // Trigger change event to update selectedLayers and layer visibility
+        checkbox.dispatchEvent(new Event('change'));
+      }
+    });
+
+    // Update button text
+    const selectAllBtn = document.getElementById("selectAllLayersBtn");
+    if (selectAllBtn) {
+      if (newState) {
+        selectAllBtn.innerHTML = '<i class="fas fa-times-circle"></i> إلغاء تحديد الكل';
+      } else {
+        selectAllBtn.innerHTML = '<i class="fas fa-check-double"></i> تحديد الكل';
+      }
+    }
+  }
+
+  /**
    * Create checkbox for layer selection
    */
   createLayerCheckbox(layer) {
@@ -151,9 +188,16 @@ export class IntersectionAnalyzer {
     checkbox.addEventListener("change", (e) => {
       if (e.target.checked) {
         this.selectedLayers.add(layer.layerId);
+        // Show layer on map
+        this.setLayerVisibility(layer.layerId, true);
       } else {
         this.selectedLayers.delete(layer.layerId);
+        // Hide layer on map
+        this.setLayerVisibility(layer.layerId, false);
       }
+      
+      // Update select all button text
+      this.updateSelectAllButtonText();
     });
 
     const label = document.createElement("label");
@@ -165,6 +209,35 @@ export class IntersectionAnalyzer {
     div.appendChild(label);
 
     return div;
+  }
+
+  /**
+   * Set layer visibility on the map
+   */
+  setLayerVisibility(layerId, visible) {
+    const layer = this.findLayerById(layerId);
+    if (layer) {
+      layer.visible = visible;
+    }
+  }
+
+  /**
+   * Update select all button text based on current selection
+   */
+  updateSelectAllButtonText() {
+    const container = document.getElementById("intersectionLayersList");
+    const selectAllBtn = document.getElementById("selectAllLayersBtn");
+    
+    if (!container || !selectAllBtn) return;
+
+    const checkboxes = container.querySelectorAll('input[type="checkbox"]');
+    const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+    
+    if (allChecked) {
+      selectAllBtn.innerHTML = '<i class="fas fa-times-circle"></i> إلغاء تحديد الكل';
+    } else {
+      selectAllBtn.innerHTML = '<i class="fas fa-check-double"></i> تحديد الكل';
+    }
   }
 
   /**

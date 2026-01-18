@@ -219,7 +219,7 @@
   justify-content: space-between;
   transition: all 0.3s ease;
   padding: 5px 0;
-  margin-bottom: 15px !important;
+  margin-bottom: 5px !important;
 }
 
 .collapsible-header:hover {
@@ -776,4 +776,23 @@
   .intersection-analyzer-header {
     padding: 20px 25px;
   }
+}
+
+
+
+#selectAllLayersBtn {
+  margin-bottom: 0px;
+  background: rgb(61 65 69 / 95%);
+  box-shadow: 0 8px 25px rgb(61 65 69 / 0%),
+              inset 0 1px 0 rgb(61 65 69 / 0%);
+  background: linear-gradient(135deg, 
+    rgb(61 65 69 / 95%) 0%, 
+    rgb(61 65 69 / 95%) 100%);
+}
+
+#intersectionUploadBtn {
+  margin-bottom: 5px;
+  padding: 10px;
+  box-shadow: 0 8px 25px rgb(61 65 69 / 0%),
+              inset 0 1px 0 rgb(61 65 69 / 0%);
 }

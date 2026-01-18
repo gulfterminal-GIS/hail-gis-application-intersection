@@ -79,6 +79,141 @@ body {
   overflow: hidden;
 }
 
+/* App Loading Progress */
+.app-loading-progress {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  max-width: calc(100% - 40px);
+  z-index: 10000;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  animation: fadeInScale 0.5s ease;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.app-loading-progress.hidden {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  pointer-events: none;
+}
+
+.app-loading-progress liquid-glass-effect {
+  display: block;
+}
+
+.app-loading-progress .liquidGlass-wrapper {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(20px);
+  padding: 16px 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.app-loading-progress .loading-content {
+  color: white;
+  display: block;
+  min-height: auto;
+}
+
+.app-loading-progress h2 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-loading-progress h2 i {
+  font-size: 14px;
+  color: #4CAF50;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.app-loading-progress .progress-bar-container {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.app-loading-progress .progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #4CAF50, #66BB6A, #81C784);
+  background-size: 200% 100%;
+  border-radius: 10px;
+  width: 0%;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.6);
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.app-loading-progress .loading-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-loading-progress .loading-text {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  flex: 1;
+  margin: 0;
+}
+
+.app-loading-progress .loading-percentage {
+  font-size: 12px;
+  font-weight: 700;
+  color: #4CAF50;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  min-width: 40px;
+  text-align: right;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .app-loading-progress {
+    width: calc(100% - 40px);
+    right: 20px;
+    left: 20px;
+  }
+}
+
 /* Map Container */
 #displayMap {
   position: absolute;
@@ -6231,7 +6366,6 @@ CSS to your style.css (around line 720 after the quick-actions styles): */
   text-align: left;
   font-family: 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-}
   word-break: break-word;
 }
 

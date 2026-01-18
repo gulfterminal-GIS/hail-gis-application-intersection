@@ -1016,17 +1016,13 @@ export class AnalysisManager {
       features1.forEach((feature) => allFeatures1.push(feature.geometry));
       features2.forEach((feature) => allFeatures2.push(feature.geometry));
 
-      // Perform intersections with progress updates
+      // Perform intersections with batched progress updates (much faster)
       let operationCount = 0;
+      const batchSize = Math.max(1, Math.floor(totalOperations / 50)); // Update progress 50 times max
+      
       for (const feature1 of features1) {
         for (const feature2 of features2) {
           operationCount++;
-          
-          // Update progress
-          document.getElementById("intersectProgressCount").textContent = operationCount;
-          
-          // Allow UI to update
-          await new Promise(resolve => setTimeout(resolve, 0));
           
           const intersection = geometryEngine.intersect(
             feature1.geometry,
@@ -1036,17 +1032,39 @@ export class AnalysisManager {
           if (intersection) {
             allIntersections.push(intersection);
 
-            // Add intersection graphic
-            const graphic = new Graphic({
-              geometry: intersection,
-              symbol: {
+            // Determine symbol based on geometry type
+            let symbol;
+            if (intersection.type === 'polygon') {
+              symbol = {
                 type: "simple-fill",
                 color: [0, 255, 0, 0.5],
                 outline: {
                   color: [0, 150, 0, 1],
                   width: 3,
                 },
-              },
+              };
+            } else if (intersection.type === 'polyline') {
+              symbol = {
+                type: "simple-line",
+                color: [0, 255, 0, 1],
+                width: 4,
+              };
+            } else if (intersection.type === 'point') {
+              symbol = {
+                type: "simple-marker",
+                color: [0, 255, 0, 0.8],
+                size: 12,
+                outline: {
+                  color: [0, 150, 0, 1],
+                  width: 2,
+                },
+              };
+            }
+
+            // Add intersection graphic
+            const graphic = new Graphic({
+              geometry: intersection,
+              symbol: symbol,
               attributes: {
                 type: "Intersection",
                 analysisType: "Intersecting Area",
@@ -1056,6 +1074,12 @@ export class AnalysisManager {
             });
             this.analysisLayer.add(graphic);
             intersectionCount++;
+          }
+          
+          // Update progress only at batch intervals (much faster)
+          if (operationCount % batchSize === 0 || operationCount === totalOperations) {
+            document.getElementById("intersectProgressCount").textContent = operationCount;
+            await new Promise(resolve => setTimeout(resolve, 0));
           }
         }
       }
@@ -1079,9 +1103,10 @@ export class AnalysisManager {
               unionedIntersections
             );
             if (difference) {
-              const graphic = new Graphic({
-                geometry: difference,
-                symbol: {
+              // Determine symbol based on geometry type
+              let symbol;
+              if (difference.type === 'polygon') {
+                symbol = {
                   type: "simple-fill",
                   color: [255, 0, 0, 0.3],
                   outline: {
@@ -1089,7 +1114,29 @@ export class AnalysisManager {
                     width: 2,
                     style: "dash",
                   },
-                },
+                };
+              } else if (difference.type === 'polyline') {
+                symbol = {
+                  type: "simple-line",
+                  color: [255, 0, 0, 0.8],
+                  width: 3,
+                  style: "dash",
+                };
+              } else if (difference.type === 'point') {
+                symbol = {
+                  type: "simple-marker",
+                  color: [255, 0, 0, 0.8],
+                  size: 10,
+                  outline: {
+                    color: [200, 0, 0, 1],
+                    width: 2,
+                  },
+                };
+              }
+              
+              const graphic = new Graphic({
+                geometry: difference,
+                symbol: symbol,
                 attributes: {
                   type: "Non-Intersection",
                   analysisType: "Non-Intersecting Area (Set 1)",

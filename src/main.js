@@ -28,6 +28,7 @@
 // (state management, notifications) that all other modules depend on.
 import { StateManager } from "./core/state-manager.js";
 import { NotificationManager } from "./ui/notification-manager.js";
+import { LoadingProgress } from "./ui/loading-progress.js";
 
 // ============================================================================
 // IMPORTS - TIER 1: CORE SERVICE MODULES
@@ -98,9 +99,13 @@ import "./ui/liquid-glass-effect.js"; // Custom element auto-registers
 // Create the core state management and notification systems.
 // These have no dependencies and must be created first.
 
+const loadingProgress = new LoadingProgress();
+loadingProgress.initialize(10); // 10 major steps
+
 const stateManager = new StateManager();
 const notificationManager = new NotificationManager();
 
+loadingProgress.incrementStep('تهيئة الأنظمة الأساسية...');
 console.log("✓ Foundation modules initialized");
 
 // ============================================================================
@@ -114,6 +119,7 @@ const basemapManager = new BasemapManager(stateManager, notificationManager);
 const drawingManager = new DrawingManager(stateManager, notificationManager);
 const popupManager = new PopupManager(stateManager, notificationManager);
 
+loadingProgress.incrementStep('تحميل الخدمات الأساسية...');
 console.log("✓ Core service modules initialized");
 
 // ============================================================================
@@ -133,6 +139,7 @@ const reportsManager = new ReportsManager(stateManager, notificationManager, lay
 const advancedSearchManager = new AdvancedSearchManager(stateManager, notificationManager, layerManager, null);
 const regionNavigationManager = new RegionNavigationManager(stateManager, notificationManager);
 
+loadingProgress.incrementStep('تحميل الميزات...');
 console.log("✓ Feature service modules initialized");
 
 // ============================================================================
@@ -216,6 +223,7 @@ const intersectionAnalyzer = new IntersectionAnalyzer(
   notificationManager
 );
 
+loadingProgress.incrementStep('تهيئة واجهة المستخدم...');
 console.log("✓ UI manager modules initialized");
 
 // ============================================================================
@@ -233,6 +241,7 @@ const mapInitializer = new MapInitializer(
   widgetManager
 );
 
+loadingProgress.incrementStep('تهيئة المديرين المعقدين...');
 console.log("✓ Complex manager modules initialized");
 
 // ============================================================================
@@ -245,6 +254,7 @@ const mapEventHandler = new MapEventHandler(stateManager, popupManager, countryI
 const coordinateDisplay = new CoordinateDisplay(stateManager, notificationManager);
 const windowEventHandler = new WindowEventHandler(popupManager, panelManager);
 
+loadingProgress.incrementStep('تهيئة معالجات الأحداث...');
 console.log("✓ Event handler modules initialized");
 
 // ============================================================================
@@ -267,8 +277,10 @@ async function initializeApplication() {
     // Initialize the ArcGIS map and view. This must happen before any
     // map-dependent operations (widgets, layers, etc.)
     
+    loadingProgress.updateProgress(60, 'تهيئة الخريطة...');
     console.log("📍 Initializing map...");
     await mapInitializer.initializeMap();
+    loadingProgress.updateProgress(70, 'تم تحميل الخريطة');
     console.log("✓ Map initialized successfully");
 
     // ========================================================================
@@ -276,6 +288,7 @@ async function initializeApplication() {
     // ========================================================================
     // Initialize UI components after the map is ready
     
+    loadingProgress.updateProgress(75, 'تهيئة مكونات الواجهة...');
     console.log("🎨 Initializing UI components...");
     
     // Initialize toolbar
@@ -301,6 +314,7 @@ async function initializeApplication() {
     // Initialize intersection analyzer
     intersectionAnalyzer.initialize();
     
+    loadingProgress.updateProgress(85, 'تم تهيئة مكونات الواجهة');
     console.log("✓ UI components initialized");
 
     // ========================================================================
@@ -308,12 +322,14 @@ async function initializeApplication() {
     // ========================================================================
     // Initialize event handlers after all modules are ready
     
+    loadingProgress.updateProgress(90, 'تهيئة معالجات الأحداث...');
     console.log("🎯 Initializing event handlers...");
     
     mapEventHandler.initializeEventHandlers();
     coordinateDisplay.initialize();
     windowEventHandler.initialize();
     
+    loadingProgress.updateProgress(95, 'تم تهيئة معالجات الأحداث');
     console.log("✓ Event handlers initialized");
 
     // ========================================================================
@@ -322,6 +338,7 @@ async function initializeApplication() {
     // Bind functions to window object for HTML event handlers (onclick, etc.)
     // This must happen last to ensure all modules are ready
     
+    loadingProgress.updateProgress(98, 'ربط الوظائف...');
     console.log("🔗 Binding window functions...");
     
     bindWindowFunctions({
@@ -361,6 +378,7 @@ async function initializeApplication() {
     // APPLICATION READY
     // ========================================================================
     
+    loadingProgress.complete();
     console.log("✅ Application initialized successfully");
     console.log("📊 State snapshot:", stateManager.getStateSnapshot());
     
@@ -374,6 +392,8 @@ async function initializeApplication() {
       message: error.message,
       stack: error.stack,
     });
+    
+    loadingProgress.showError('فشل تحميل التطبيق');
     
     notificationManager.showNotification(
       "Failed to initialize map. Please refresh the page.",

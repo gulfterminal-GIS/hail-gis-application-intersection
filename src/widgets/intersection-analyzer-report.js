@@ -326,6 +326,30 @@ tbody tr:hover{background:rgba(255,255,255,0.08)}
 .report-panel > liquid-glass-effect > .liquidGlass-wrapper::-webkit-scrollbar-thumb:hover{background:rgb(81 85 89 / 95%)}
 .esri-ui-corner .esri-component,.esri-zoom,.esri-ui-top-left,.esri-attribution{display:none!important}
 .esri-view .esri-attribution{display:none!important}
+.custom-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1000;max-width:500px;width:90%;display:none}
+.custom-popup.show{display:block;animation:popupFadeIn 0.3s ease}
+@keyframes popupFadeIn{from{opacity:0;transform:translate(-50%,-50%) scale(0.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.custom-popup liquid-glass-effect{display:block}
+.custom-popup .liquidGlass-wrapper{border-radius:20px;border:1px solid rgba(255,255,255,0.3);backdrop-filter:blur(20px);box-shadow:0 10px 40px rgba(0,0,0,0.5);display:flex;flex-direction:column}
+.popup-header{background:linear-gradient(135deg,rgb(61 65 69 / 95%) 0%,rgb(61 65 69 / 95%) 100%);color:#fff;padding:20px;display:flex;justify-content:space-between;align-items:center;border-radius:20px 20px 0 0;border-bottom:1px solid rgba(255,255,255,0.2);flex-shrink:0}
+.popup-header h3{font-size:18px;font-weight:700;margin:0;display:flex;align-items:center;gap:10px}
+.popup-header h3 i{color:#FFC107}
+.popup-close-btn{background:rgba(255,255,255,0.2);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s ease;font-size:16px}
+.popup-close-btn:hover{background:rgba(255,59,48,0.8);transform:rotate(90deg)}
+.popup-content{padding:20px;overflow-y:scroll;overflow-x:hidden;color:#fff;max-height:60vh;height:auto}
+.popup-content::-webkit-scrollbar{width:10px}
+.popup-content::-webkit-scrollbar-track{background:rgba(255,255,255,0.08);border-radius:10px;margin:8px 0;border:1px solid rgba(255,255,255,0.1)}
+.popup-content::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgb(61 65 69 / 95%),rgb(81 85 89 / 95%));border-radius:10px;border:2px solid rgba(255,255,255,0.15);box-shadow:0 2px 8px rgba(0,0,0,0.3)}
+.popup-content::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,rgb(81 85 89 / 95%),rgb(101 105 109 / 95%));border-color:rgba(255,255,255,0.25);box-shadow:0 2px 12px rgba(0,0,0,0.4)}
+.attribute-row{display:flex;padding:12px;margin-bottom:8px;background:rgba(255,255,255,0.05);border-radius:10px;border:1px solid rgba(255,255,255,0.1);transition:all 0.2s ease}
+.attribute-row:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);transform:translateX(-3px)}
+.attribute-row:last-child{margin-bottom:0}
+.attribute-label{font-weight:700;color:rgba(255,255,255,0.9);min-width:140px;flex-shrink:0;display:flex;align-items:center;gap:8px;font-size:13px}
+.attribute-label i{color:rgb(61 65 69 / 95%);font-size:14px}
+.attribute-value{color:rgba(255,255,255,0.85);flex:1;word-break:break-word;font-size:13px;text-shadow:0 1px 2px rgba(0,0,0,0.3)}
+.popup-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);backdrop-filter:blur(5px);z-index:999;display:none}
+.popup-overlay.show{display:block;animation:overlayFadeIn 0.3s ease}
+@keyframes overlayFadeIn{from{opacity:0}to{opacity:1}}
 </style>
 </head>
 <body>
@@ -338,6 +362,22 @@ tbody tr:hover{background:rgba(255,255,255,0.08)}
     </filter>
   </defs>
 </svg>
+
+<!-- Custom Popup -->
+<div class="popup-overlay" id="popupOverlay" onclick="closeCustomPopup()"></div>
+<div class="custom-popup" id="customPopup">
+<liquid-glass-effect>
+<div class="popup-header">
+<h3><i class="fas fa-info-circle"></i> البيانات الوصفية</h3>
+<button class="popup-close-btn" onclick="closeCustomPopup()">
+<i class="fas fa-times"></i>
+</button>
+</div>
+<div class="popup-content" id="popupContent">
+<!-- Attributes will be dynamically inserted here -->
+</div>
+</liquid-glass-effect>
+</div>
 
 <div id="mapView"></div>
 <div class="report-panel">
@@ -481,6 +521,8 @@ window.zoomToFeature = function(featureIndex) {
   if (!mapView || !highlightLayer) return;
   
   const geometry = mapData.intersectionHighlights[featureIndex]?.geometry;
+  const featureData = mapData.intersectedFeatures[featureIndex];
+  
   if (!geometry) return;
   
   // Create proper geometry object based on structure
@@ -536,15 +578,132 @@ window.zoomToFeature = function(featureIndex) {
       mapView.goTo({
         target: geomObj,
         zoom: geomObj.type === "point" ? 16 : 13
+      }).then(() => {
+        // Show custom popup with feature attributes
+        showCustomPopup(featureData);
       }).catch(err => console.error("Zoom error:", err));
       
-      // Remove highlight after 3 seconds
+      // Remove highlight after 5 seconds
       setTimeout(() => {
         highlightLayer.remove(highlightGraphic);
-      }, 3000);
+      }, 5000);
     }
   });
 };
+
+// Function to show custom popup with feature attributes
+window.showCustomPopup = function(featureData) {
+  if (!featureData || !featureData.attributes) return;
+  
+  const popupContent = document.getElementById('popupContent');
+  const popup = document.getElementById('customPopup');
+  const overlay = document.getElementById('popupOverlay');
+  
+  // Build attributes HTML
+  let attributesHTML = '';
+  const attributes = featureData.attributes;
+  
+  // Icon mapping for common attribute types
+  const iconMap = {
+    'name': 'fa-tag',
+    'اسم': 'fa-tag',
+    'الاسم': 'fa-tag',
+    'type': 'fa-shapes',
+    'نوع': 'fa-shapes',
+    'النوع': 'fa-shapes',
+    'area': 'fa-vector-square',
+    'مساحة': 'fa-vector-square',
+    'المساحة': 'fa-vector-square',
+    'length': 'fa-ruler-horizontal',
+    'طول': 'fa-ruler-horizontal',
+    'الطول': 'fa-ruler-horizontal',
+    'id': 'fa-hashtag',
+    'objectid': 'fa-hashtag',
+    'fid': 'fa-hashtag',
+    'date': 'fa-calendar',
+    'تاريخ': 'fa-calendar',
+    'التاريخ': 'fa-calendar',
+    'status': 'fa-info-circle',
+    'حالة': 'fa-info-circle',
+    'الحالة': 'fa-info-circle',
+    'description': 'fa-align-left',
+    'وصف': 'fa-align-left',
+    'الوصف': 'fa-align-left'
+  };
+  
+  // Get icon for attribute
+  function getIcon(key) {
+    const lowerKey = key.toLowerCase();
+    for (const [keyword, icon] of Object.entries(iconMap)) {
+      if (lowerKey.includes(keyword)) {
+        return icon;
+      }
+    }
+    return 'fa-circle';
+  }
+  
+  // Format attribute value
+  function formatValue(value) {
+    if (value === null || value === undefined || value === '') {
+      return '<span style="color:rgba(255,255,255,0.5);font-style:italic">غير متوفر</span>';
+    }
+    if (typeof value === 'number') {
+      return value.toLocaleString('ar-SA');
+    }
+    return value;
+  }
+  
+  // Build attributes rows
+  for (const [key, value] of Object.entries(attributes)) {
+    // Skip internal/system fields
+    if (key.toLowerCase().startsWith('shape') || 
+        key.toLowerCase().startsWith('objectid') ||
+        key.toLowerCase() === 'fid') {
+      continue;
+    }
+    
+    const icon = getIcon(key);
+    attributesHTML += \`
+      <div class="attribute-row">
+        <div class="attribute-label">
+          <i class="fas \${icon}"></i>
+          <span>\${key}</span>
+        </div>
+        <div class="attribute-value">\${formatValue(value)}</div>
+      </div>
+    \`;
+  }
+  
+  // If no attributes to show
+  if (attributesHTML === '') {
+    attributesHTML = '<div style="text-align:center;padding:20px;color:rgba(255,255,255,0.7)"><i class="fas fa-info-circle" style="font-size:32px;margin-bottom:10px"></i><p>لا توجد معلومات متاحة لهذا المعلم</p></div>';
+  }
+  
+  popupContent.innerHTML = attributesHTML;
+  
+  // Show popup with animation
+  overlay.classList.add('show');
+  popup.classList.add('show');
+};
+
+// Function to close custom popup
+window.closeCustomPopup = function() {
+  const popup = document.getElementById('customPopup');
+  const overlay = document.getElementById('popupOverlay');
+  
+  popup.classList.remove('show');
+  overlay.classList.remove('show');
+};
+
+// Add keyboard support (ESC to close popup)
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    const popup = document.getElementById('customPopup');
+    if (popup && popup.classList.contains('show')) {
+      closeCustomPopup();
+    }
+  }
+});
 
 // Load ArcGIS API dynamically to avoid document.write warning
 const script = document.createElement('script');
